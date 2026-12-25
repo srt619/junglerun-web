@@ -896,7 +896,7 @@ body.toon #game{filter:saturate(1.28) contrast(1.08)}
       <h2 class="calm">Prize rules</h2>
       <div class="rlist">
         <p style="margin:0">The top 5 players of each season can win a small cash prize. The leaderboard shows a medal for each place:</p>
-        <ul><li><b>Platinum</b> (1st place): $5</li><li><b>Gold</b> (2nd place): $3</li><li><b>Silver</b> (3rd place): $2</li><li><b>Bronze</b> (4th place): $1</li><li><b>Copper</b> (5th place): $1</li></ul>
+        <ul><li><b>Platinum</b> (1st place): $5</li><li><b>Gold</b> (2nd place): $2.5</li><li><b>Silver</b> (3rd place): $2</li><li><b>Bronze</b> (4th place): $1.5</li><li><b>Copper</b> (5th place): $1</li></ul>
         <h3>SEASONS</h3>
         <ul><li>A season runs from the 16th at 00:00 to the 16th of the next month at 00:00 (Bangladesh time). The 16th is results day.</li></ul>
         <h3>POINTS</h3>
@@ -5211,7 +5211,7 @@ function renderBoard() {
   $('lbInfo').hidden = !PRIZES_LIVE; $('lbSeason').hidden = !(on || wn); $('lbTg').hidden = !(on || wn); $('lbSoon').hidden = !on || (PRIZES_LIVE && !off);
   const empty = txt => { const li = document.createElement('li'); li.className = 'empty'; li.textContent = txt; ol.appendChild(li); };
   if (wn) {   // last month's top 5
-    const wl = (lbData && lbData.winners) || [], pr = (lbData && lbData.prizes) || [5, 3, 2, 1, 1];
+    const wl = (lbData && lbData.winners) || [], pr = (lbData && lbData.prizes) || [5, 2.5, 2, 1.5, 1];
     if (!lbData) { empty(lbData === false ? 'Online board is not available right now.' : 'Loading...'); $('lbSeason').textContent = 'Last season\u2019s winners'; $('lbNote').textContent = 'Needs an internet connection'; return; }
     $('lbSeason').textContent = lbData.lastSeason ? 'Winners of ' + lbMonth(lbData.lastSeason) : 'Last season\u2019s winners';
     $('lbNote').textContent = 'Top 5 players of last season';
@@ -5232,7 +5232,7 @@ function renderBoard() {
   if (on) {
     if (!lbData) { empty(lbData === false ? 'Online board is not available right now.' : 'Loading...'); $('lbNote').textContent = 'Needs an internet connection'; return; }
     if (off) { $('lbSeason').textContent = 'Season coming soon'; $('lbNote').textContent = 'The leaderboard opens when the new season starts'; empty('Season coming soon'); return; }
-    const pr = lbData.prizes || [5, 3, 2, 1, 1];
+    const pr = lbData.prizes || [5, 2.5, 2, 1.5, 1];
     $('lbSeason').textContent = 'Season ' + lbMonth(lbData.season) + (PRIZES_LIVE ? ' \u00b7 ends in ' + lbCount() : ' \u00b7 Leaderboard');
     $('lbNote').textContent = lbNameOk() ? 'Top 20 players this season' : 'Type your name above to join the board';
     if (!lbData.top.length) empty('No scores yet. Be the first!');
@@ -5265,7 +5265,7 @@ function renderWin() {
   const w = $('lbWin'), d = lbData;
   const claimed = store.get('claimed', '') === (d && d.lastSeason);
   if (!PRIZES_LIVE || !d || !(d.myLastRank > 0)) { w.hidden = true; return; }
-  const pr = (d.prizes || [5, 3, 2, 1, 1])[d.myLastRank - 1], cs = claimState();
+  const pr = (d.prizes || [5, 2.5, 2, 1.5, 1])[d.myLastRank - 1], cs = claimState();
   if (!claimed && cs === 'over') { w.hidden = true; return; }
   w.hidden = false; w.textContent = '';
   const t = document.createElement('div');
@@ -5308,7 +5308,7 @@ function clRender() {
 }
 function openClaim() {
   if (!lbData || !(lbData.myLastRank > 0) || claimState() !== 'open') return;
-  const pr = (lbData.prizes || [5, 3, 2, 1, 1])[lbData.myLastRank - 1];
+  const pr = (lbData.prizes || [5, 2.5, 2, 1.5, 1])[lbData.myLastRank - 1];
   $('clInfo').textContent = 'Rank #' + lbData.myLastRank + ' \u00b7 prize $' + pr;
   $('clVal').value = ''; $('clVal2').value = ''; $('clMsg').textContent = ''; clRender(); claimInv();
   $('ovBoard').hidden = true; $('ovClaim').hidden = false; menuView = 'claim';
@@ -7211,5 +7211,19 @@ resize();
 window.addEventListener('resize', () => { if (fx.on) fxResize(); });
 requestAnimationFrame(loop);
 }
+})();
+</script>
+
+<style>#btnEarn{display:none!important}</style>
+<script>
+/* Telegram / web build: no ads here yet, so "Earn Coins" is hidden; the Exit button closes the Mini App inside Telegram and is hidden in a normal browser */
+(function () {
+  try {
+    var tw = window.Telegram && window.Telegram.WebApp, inTg = !!(tw && tw.initData);
+    var ex = document.getElementById('btnExit');
+    if (!ex) return;
+    if (!inTg) { ex.style.display = 'none'; return; }
+    ex.addEventListener('click', function (e) { try { tw.close(); e.stopImmediatePropagation(); } catch (err) {} }, true);
+  } catch (e) {}
 })();
 </script>
