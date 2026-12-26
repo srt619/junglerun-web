@@ -3488,12 +3488,15 @@ function startAmbience() {
     if (!t.el) {
       try { t.el = new Audio(t.src); t.el.loop = true; t.el.preload = 'auto'; t.el.volume = 0; } catch (e) { t.el = null; continue; }
     }
-    if (!muted && t.on() && t.el.paused) playTrack(t);
+    if (!muted && t.on() && t.el.paused && !adOn()) playTrack(t);
   }
 }
+const adOn = () => { try { return !!(adBusy || rwShowing); } catch (e) { return false; } };   // an ad is on screen
 function updateAmbience() {
+  const quiet = adOn();   // game music stays off while an ad plays
   for (const t of TRACKS) {
     const m = t.el; if (!m) continue;
+    if (quiet) { if (!m.paused) m.pause(); continue; }
     const want = t.on() && !muted && !document.hidden, v = m.volume, g = want ? t.vol : 0;
     const nv = v + (g - v) * 0.06;
     m.volume = Math.max(0, Math.min(1, Math.abs(g - nv) < 0.01 ? g : nv));
