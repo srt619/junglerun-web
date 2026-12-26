@@ -932,7 +932,7 @@ body.toon #game{filter:saturate(1.28) contrast(1.08)}
         <p style="margin:0">The top 5 players of each season can win a small cash prize. The leaderboard shows a medal for each place:</p>
         <ul><li><b>Platinum</b> (1st place): $5</li><li><b>Gold</b> (2nd place): $2.5</li><li><b>Silver</b> (3rd place): $2</li><li><b>Bronze</b> (4th place): $1.5</li><li><b>Copper</b> (5th place): $1</li></ul>
         <h3>SEASONS</h3>
-        <ul><li>A season runs from the 1st of a month at 00:00 to the 1st of the next month at 00:00 (Bangladesh time). The 1st is results day.</li></ul>
+        <ul><li>A season runs from the 27th of a month at 00:00 to the 27th of the next month at 00:00 (Bangladesh time). The 27th is results day.</li></ul>
         <h3>POINTS</h3>
         <ul><li>Every online run gives up to 1000 points: 1000 &times; how far you ran &times; (0.3 + 0.7 &times; the share of coins you collected). Coins are worth 70% of a level, finishing it 30%.</li>
         <li>Each level keeps only your best run of the season. Your season score is the total of those bests.</li>
@@ -940,10 +940,10 @@ body.toon #game{filter:saturate(1.28) contrast(1.08)}
         <li>Same total? The player who got there first ranks higher.</li>
         <li>Only runs played online count.</li></ul>
         <h3>CLAIMING</h3>
-        <ul><li>Winners can claim from the 2nd to the 15th of the month. After that the prize expires.</li>
+        <ul><li>Winners can claim from the 28th to the 30th (to the end of the month in February). After that the prize expires.</li>
         <li>You must have invited 2 friends (Profile &gt; Invite friends). A friend counts after he sets a name and finishes a run.</li>
         <li>Payment: Binance Pay ID or Nagad number (Bangladesh).</li>
-        <li>Prizes are paid by the 20th of the month, to winners who claimed in time.</li>
+        <li>Winners who claim in time are paid by the 10th of the next month.</li>
         <li>Send a short screen recording of your run to @tanjil_islam on Telegram.</li></ul>
         <h3>FAIR PLAY</h3>
         <ul><li>Cheating means disqualification. The organiser&#39;s decision is final.</li></ul>
@@ -5232,7 +5232,7 @@ function lbCount() {
 const lbMonth = se => {
   try {
     const a = String(se).split('-'), f = (y, m, d) => new Date(Date.UTC(y, m, d)).toLocaleString('en', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
-    if (a.length > 2) return new Date(Date.UTC(+a[0], +a[1] - 1, 1)).toLocaleString('en', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+    if (a.length > 2) return f(+a[0], +a[1] - 1, 27) + ' \u2013 ' + f(+a[0], +a[1], 27);
     if (se === '2026-12') return 'December 2026';
     return new Date(Date.UTC(+a[0], +a[1] - 1, 1)).toLocaleString('en', { month: 'long', year: 'numeric', timeZone: 'UTC' });
   } catch (e) { return String(se); }
