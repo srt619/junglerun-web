@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Chakra+Petch:wght@500;600;700&display=swap">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://sad.adsgram.ai/js/sad.min.js"></script>
 <script>try{var __tw=window.Telegram&&window.Telegram.WebApp;if(__tw){__tw.ready();__tw.expand();try{__tw.disableVerticalSwipes&&__tw.disableVerticalSwipes();}catch(e){}}}catch(e){}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -898,7 +899,7 @@ body.toon #game{filter:saturate(1.28) contrast(1.08)}
         <p style="margin:0">The top 5 players of each season can win a small cash prize. The leaderboard shows a medal for each place:</p>
         <ul><li><b>Platinum</b> (1st place): $5</li><li><b>Gold</b> (2nd place): $2.5</li><li><b>Silver</b> (3rd place): $2</li><li><b>Bronze</b> (4th place): $1.5</li><li><b>Copper</b> (5th place): $1</li></ul>
         <h3>SEASONS</h3>
-        <ul><li>A season runs from the 16th at 00:00 to the 16th of the next month at 00:00 (Bangladesh time). The 16th is results day.</li></ul>
+        <ul><li>A season runs from the 1st of a month at 00:00 to the 1st of the next month at 00:00 (Bangladesh time). The 1st is results day.</li></ul>
         <h3>POINTS</h3>
         <ul><li>Every online run gives up to 1000 points: 1000 &times; how far you ran &times; (0.3 + 0.7 &times; the share of coins you collected). Coins are worth 70% of a level, finishing it 30%.</li>
         <li>Each level keeps only your best run of the season. Your season score is the total of those bests.</li>
@@ -906,9 +907,10 @@ body.toon #game{filter:saturate(1.28) contrast(1.08)}
         <li>Same total? The player who got there first ranks higher.</li>
         <li>Only runs played online count.</li></ul>
         <h3>CLAIMING</h3>
-        <ul><li>Winners can claim from the 17th to the 30th (to the end of the month in February). After that the prize expires.</li>
+        <ul><li>Winners can claim from the 2nd to the 15th of the month. After that the prize expires.</li>
         <li>You must have invited 2 friends (Profile &gt; Invite friends). A friend counts after he sets a name and finishes a run.</li>
-        <li>Payment: Binance Pay ID, Nagad number (Bangladesh) or USDT (BEP20) address.</li>
+        <li>Payment: Binance Pay ID or Nagad number (Bangladesh).</li>
+        <li>Prizes are paid by the 20th of the month, to winners who claimed in time.</li>
         <li>Send a short screen recording of your run to @tanjil_islam on Telegram.</li></ul>
         <h3>FAIR PLAY</h3>
         <ul><li>Cheating means disqualification. The organiser&#39;s decision is final.</li></ul>
@@ -3956,6 +3958,15 @@ $('btnEarnBack').addEventListener('click', closeEarn);
 $('btnEarnWatch').addEventListener('click', () => {
   const say = (a, b) => { try { showToast('<small>' + a + '</small><b>' + b + '</b>'); } catch (e) {} };
   if (earnLeft() <= 0) { say('Earn Coins', 'Come back tomorrow'); return; }
+  if (window.__agShow) {
+    if (Date.now() - earnLast < EARN_GAP) { say('Earn Coins', 'Please wait a few seconds'); return; }
+    if (rwShowing || adBusy) { say('Earn Coins', 'Please wait'); return; }
+    earnLast = Date.now(); rwMode = 'earn'; rwGot = false; rwShowing = true; adBusy = true;
+    for (const t of TRACKS) { try { if (t.el) t.el.pause(); } catch (e) {} }
+    window.__agShow().then(ok => { rwGot = !!ok; if (!ok) say('Earn Coins', 'No ad available right now'); rwEnd(); });
+    setTimeout(rwEnd, 120000);
+    return;
+  }
   if (!adPlugin) { say('Earn Coins', 'Available in the app'); return; }
   if (Date.now() - earnLast < EARN_GAP) { say('Earn Coins', 'Please wait a few seconds'); return; }
   if (!rwReady || rwShowing || adBusy) { say('Earn Coins', 'Ad is loading, try again soon'); return; }
@@ -5194,8 +5205,8 @@ function lbCount() {
 const lbMonth = se => {
   try {
     const a = String(se).split('-'), f = (y, m, d) => new Date(Date.UTC(y, m, d)).toLocaleString('en', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
-    if (a.length > 2) return f(+a[0], +a[1] - 1, 16) + ' \u2013 ' + f(+a[0], +a[1], 16);
-    if (se === '2026-12') return '1 \u2013 16 Dec 2026';
+    if (a.length > 2) return new Date(Date.UTC(+a[0], +a[1] - 1, 1)).toLocaleString('en', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+    if (se === '2026-12') return 'December 2026';
     return new Date(Date.UTC(+a[0], +a[1] - 1, 1)).toLocaleString('en', { month: 'long', year: 'numeric', timeZone: 'UTC' });
   } catch (e) { return String(se); }
 };
@@ -7148,7 +7159,7 @@ let lastTouch = 0;
 const AD_QUIET_MS = 900;
 function adGate(fn) {
   if (adBusy) return;   // an ad is on screen: ignore extra taps
-  if (!adPlugin || !adReady || adRuns < AD_EVERY || Date.now() - adLast < AD_GAP_MS) { fn(); return; }
+  if ((!adPlugin && !window.__agInter) || (adPlugin && !adReady) || adRuns < AD_EVERY || Date.now() - adLast < AD_GAP_MS) { fn(); return; }
   adBusy = true; adRuns = 0;
   let fin = false;
   const go = () => {
@@ -7162,7 +7173,7 @@ function adGate(fn) {
     if (fin) return;
     if (Date.now() - lastTouch < AD_QUIET_MS && Date.now() - t0 < 4000) { setTimeout(showIt, 150); return; }   // wait until the player has stopped tapping
     for (const t of TRACKS) { try { if (t.el) t.el.pause(); } catch (e) {} }
-    adPlugin.showInterstitial().catch(go);
+    if (window.__agInter) window.__agInter().then(go, go); else adPlugin.showInterstitial().catch(go);
   };
   setTimeout(showIt, AD_QUIET_MS);
   setTimeout(go, 45000);   // safety: never leave the player stuck
@@ -7214,7 +7225,7 @@ requestAnimationFrame(loop);
 })();
 </script>
 
-<style>#btnEarn{display:none!important}</style>
+<style>#btnEarn{display:none!important} .ag-on #btnEarn{display:flex!important}</style>
 <script>
 /* Telegram / web build: no ads here yet, so "Earn Coins" is hidden; the Exit button closes the Mini App inside Telegram and is hidden in a normal browser */
 (function () {
@@ -7224,6 +7235,24 @@ requestAnimationFrame(loop);
     if (!ex) return;
     if (!inTg) { ex.style.display = 'none'; return; }
     ex.addEventListener('click', function (e) { try { tw.close(); e.stopImmediatePropagation(); } catch (err) {} }, true);
+  } catch (e) {}
+})();
+</script>
+<script>
+/* AdsGram rewarded ad (Telegram only): "Earn Coins" shows it when the player taps the button. Coins are granted only when the ad was watched to the end. */
+(function () {
+  try {
+    var tw = window.Telegram && window.Telegram.WebApp;
+    if (!(tw && tw.initData) || !window.Adsgram) return;
+    var ctl = window.Adsgram.init({ blockId: '67922' });
+    window.__agShow = function () {
+      return ctl.show().then(function (r) { return !r || r.done !== false; }, function () { return false; });
+    };
+    try {
+      var ictl = window.Adsgram.init({ blockId: 'int-68132' });
+      window.__agInter = function () { return ictl.show(); };
+    } catch (e2) {}
+    document.documentElement.classList.add('ag-on');
   } catch (e) {}
 })();
 </script>
