@@ -5284,8 +5284,13 @@ function lbId() {
   return id;
 }
 const lbNameOk = () => pname && pname !== 'Player' && pname.length >= 2;
+const PLAT = (() => {
+  try { const tg = window.Telegram && window.Telegram.WebApp; if (tg && tg.initData) return 'tg-' + String(tg.platform || 'x').replace(/[^\w]/g, ''); } catch (e) {}
+  try { if (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) return 'apk'; } catch (e) {}
+  return 'web';
+})();
 function lbPost(o) {
-  o.id = lbId();
+  o.id = lbId(); o.plat = PLAT;
   return fetch(LB_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(o) }).then(r => r.json());
 }
 function lbFetch() {
