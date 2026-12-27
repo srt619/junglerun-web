@@ -1669,7 +1669,8 @@ const hero = (() => {
   const capWhite = S('#f4efe6', 0.5);
   const capTeal = S('#1f9aa0', 0.5);
   const hairM = S('#b8582f', 0.5);
-  const eyeM = S('#1a1210', 0.15);
+  const eyeM = S('#0e0a09', 0.15);
+  const irisM = S('#5a3418', 0.25);
   const shine = new THREE.MeshBasicMaterial({ color: 0xffffff });
   const browM = S('#6a3418', 0.5);
   const cheekM = S('#f08a72', 0.7);
@@ -1682,6 +1683,7 @@ const hero = (() => {
   const lathe = pts => new THREE.LatheGeometry(pts.map(p => new THREE.Vector2(p[0], p[1])), 36);
   const upper = addMesh(pivot, lathe([[0.235, 0.2], [0.23, 0.3], [0.2, 0.42], [0.15, 0.5], [0.09, 0.535]]), hoodTop, 0, 0, 0);
   upper.scale.set(1.05, 1, 0.82);
+  const yoke = addMesh(pivot, new THREE.SphereGeometry(0.2, 26, 14), hoodTop, 0, 0.455, 0, false); yoke.scale.set(1.45, 0.42, 0.7);
   const lower = addMesh(pivot, lathe([[0.215, -0.06], [0.235, 0.05], [0.24, 0.15], [0.235, 0.2]]), hoodLow, 0, 0, 0);
   lower.scale.set(1.05, 1, 0.82);
   const hem = addMesh(pivot, new THREE.TorusGeometry(0.218, 0.028, 12, 36), hoodDark, 0, -0.055, 0);
@@ -1696,9 +1698,10 @@ const hero = (() => {
     addMesh(pivot, new THREE.SphereGeometry(0.014, 8, 6), stringM, s * 0.05, 0.325, -0.17, false);
   }
 
-  addMesh(pivot, new THREE.CylinderGeometry(0.075, 0.085, 0.12, 16), skin, 0, 0.55, 0);
+  addMesh(pivot, new THREE.CylinderGeometry(0.068, 0.082, 0.17, 18), skin, 0, 0.56, 0);
+  const collar = addMesh(pivot, new THREE.TorusGeometry(0.092, 0.03, 10, 24), hoodTop, 0, 0.535, 0, false); collar.rotation.x = Math.PI / 2; collar.scale.set(1.05, 0.85, 1);
 
-  const hairMeshes = [];
+  const hairMeshes = [], hairSides = [], hairFronts = [];
   // head: big round cartoon head
   const head = new THREE.Group();
   head.position.set(0, 0.88, 0);
@@ -1709,8 +1712,11 @@ const hero = (() => {
     const ear = addMesh(head, new THREE.SphereGeometry(0.06, 14, 10), skin, s * 0.292, -0.03, 0.01);
     ear.scale.set(0.4, 1, 0.85);
     // eyes with highlights
-    const eye = addMesh(head, new THREE.SphereGeometry(0.036, 16, 12), eyeM, s * 0.1, -0.025, -0.262, false);
-    eye.scale.set(0.9, 1.35, 0.5);
+    const scl = addMesh(head, new THREE.SphereGeometry(0.04, 16, 12), teethM, s * 0.1, -0.025, -0.26, false); scl.scale.set(1.05, 0.72, 0.5);
+    const eye = addMesh(head, new THREE.SphereGeometry(0.024, 16, 12), eyeM, s * 0.1, -0.025, -0.275, false);
+    eye.scale.set(1, 1, 0.4); eye.material = irisM;
+    addMesh(head, new THREE.SphereGeometry(0.012, 10, 8), eyeM, s * 0.1, -0.025, -0.282, false).scale.set(1, 1, 0.4);
+    const lid = addMesh(head, new THREE.SphereGeometry(0.043, 14, 10), skin, s * 0.1, 0.012, -0.258, false); lid.scale.set(1.1, 0.42, 0.55);
     addMesh(head, new THREE.SphereGeometry(0.011, 8, 6), shine, s * 0.1 + 0.01, -0.005, -0.275, false);
     const brow = addMesh(head, new THREE.SphereGeometry(0.04, 10, 8), browM, s * 0.1, 0.05, -0.262, false);
     brow.scale.set(1.25, 0.22, 0.3); brow.rotation.z = s * 0.22;
@@ -1719,9 +1725,12 @@ const hero = (() => {
     // hair at the sides, poking out under the cap
     const side = addMesh(head, new THREE.SphereGeometry(0.1, 14, 10), hairM, s * 0.23, 0.1, -0.08, false);
     side.scale.set(0.5, 1.2, 1);
-    hairMeshes.push(side);
+    hairMeshes.push(side); hairSides.push(side);
   }
   addMesh(head, new THREE.SphereGeometry(0.03, 12, 10), skin, 0, -0.065, -0.282, false).scale.set(1, 0.85, 0.9);
+  addMesh(head, new THREE.SphereGeometry(0.02, 10, 8), skin, 0, -0.03, -0.272, false).scale.set(0.8, 2.6, 1);
+  for (const s of [-1, 1]) addMesh(head, new THREE.SphereGeometry(0.017, 8, 6), skin, s * 0.026, -0.072, -0.272, false);
+  addMesh(head, new THREE.SphereGeometry(0.17, 20, 14), skin, 0, -0.17, -0.12, false).scale.set(0.84, 0.8, 0.82);
   addMesh(head, new THREE.SphereGeometry(0.06, 16, 10), mouthM, 0, -0.14, -0.252, false).scale.set(1.25, 0.7, 0.3);
   addMesh(head, new THREE.SphereGeometry(0.05, 12, 8), teethM, 0, -0.118, -0.262, false).scale.set(1.25, 0.32, 0.25);
   addMesh(head, new THREE.SphereGeometry(0.03, 10, 8), tongueM, 0, -0.158, -0.258, false).scale.set(1.3, 0.5, 0.25);
@@ -1731,8 +1740,11 @@ const hero = (() => {
   for (let i = 0; i < 4; i++) {
     const t = addMesh(head, new THREE.SphereGeometry(0.06, 10, 8), hairM, -0.13 + i * 0.09, 0.12, -0.255, false);
     t.scale.set(0.9, 0.9, 0.7);
-    hairMeshes.push(t);
+    hairMeshes.push(t); hairFronts.push(t);
   }
+  const hairTop = addMesh(head, new THREE.SphereGeometry(0.306, 34, 16, 0, Math.PI * 2, 0, Math.PI * 0.37), hairM, 0, 0, 0);
+  hairTop.scale.set(1, 0.97, 0.96);
+  hairMeshes.push(hairTop);
 
   // cap: red dome with a white front panel, teal band, brim and button
   const capG = new THREE.Group();
@@ -1970,6 +1982,14 @@ const hero = (() => {
       addMesh(g, new THREE.ConeGeometry(0.05, 0.2, 8), hairM, 0, 0.3 * Math.cos(a) + 0.07, 0.3 * Math.sin(a) * 0.95 + 0.02, false).rotation.x = a * 0.9;
     }
   }
+  { // spiky hair on top
+    const g = grp('spiky');
+    for (let i = 0; i < 10; i++) {
+      const th = i / 10 * Math.PI * 2, r = i === 9 ? 0 : 0.17;
+      const sp = addMesh(g, new THREE.ConeGeometry(0.052, 0.2, 8), hairM, r * Math.cos(th), 0.27, r * Math.sin(th) * 0.95, false);
+      sp.rotation.z = -0.5 * Math.cos(th) * (r ? 1 : 0); sp.rotation.x = 0.5 * Math.sin(th) * (r ? 1 : 0);
+    }
+  }
   { // dark shades
     const g = grp('shades');
     for (const s of [-1, 1]) {
@@ -2028,6 +2048,166 @@ const hero = (() => {
     const g = grp('cape', pivot); g.position.set(0, 0.45, 0.2);
     const m = addMesh(g, new THREE.BoxGeometry(0.46, 0.7, 0.025), capeM, 0, -0.34, 0.02); m.rotation.x = 0.02;
     addMesh(g, new THREE.BoxGeometry(0.5, 0.05, 0.05), goldM, 0, 0.0, -0.01, false);
+  }
+
+
+  // ---- new hero designs (Runner Boy, Shadow Girl, Pirate Jack, Robo Runner, Mummy Run, Beast Hunter)
+  const glowCyan = new THREE.MeshBasicMaterial({ color: 0x28dfff }), glowGreen = new THREE.MeshBasicMaterial({ color: 0x70ff35 });
+  const glowRed = new THREE.MeshBasicMaterial({ color: 0xff3c32 }), glowLilac = new THREE.MeshBasicMaterial({ color: 0xb9a5ff });
+  const redBandM = S('#e63232', 0.5), blackM = S('#14121f', 0.55), whiteM2 = S('#f4f5ff', 0.4);
+  const steelM = S('#9bb6d0', 0.28, 0.7), blueM = S('#167cce', 0.3, 0.5), wrapA = S('#f3e5bf', 0.85), wrapB = S('#cdbb8e', 0.85), furD = S('#27364f', 0.8), fangM = S('#f1f3f8', 0.4);
+  const frontBand = (parent, mat, y, h, r, arc) => {   // a curved strip across the front of the face (the front is -z)
+    const m = addMesh(parent, new THREE.CylinderGeometry(r, r, h, 32, 1, true, Math.PI - arc / 2, arc), mat, 0, y, 0, false);
+    mat.side = THREE.DoubleSide; return m;
+  };
+  { // Runner Boy: red headband with two tails that flutter
+    const g = grp('rband');
+    const b = addMesh(g, new THREE.TorusGeometry(0.3, 0.032, 10, 44), redBandM, 0, 0.12, -0.005, false);
+    b.rotation.x = Math.PI / 2 - 0.1;
+    const tl = new THREE.Group(); tl.position.set(0, 0.12, 0.3); g.add(tl);
+    for (const s of [-1, 1]) {
+      const t = addMesh(tl, new THREE.BoxGeometry(0.13, 0.03, 0.34), redBandM, s * 0.07, 0, 0.16, false);
+      t.rotation.y = s * 0.28;
+    }
+    acc.rbandT = [tl];
+  }
+  { // Shadow Girl: black eye mask with glowing lilac eyes
+    const g = grp('eyemask');
+    frontBand(g, blackM, 0.0, 0.1, 0.305, 2.9);
+    for (const s of [-1, 1]) {
+      const e = addMesh(g, new THREE.SphereGeometry(0.034, 12, 8), glowLilac, s * 0.1, -0.005, -0.3, false);
+      e.scale.set(1.15, 0.8, 0.3); e.rotation.z = s * -0.2;
+    }
+    for (const s of [-1, 1]) { const t = addMesh(g, new THREE.BoxGeometry(0.14, 0.035, 0.03), blackM, s * 0.31, 0.0, 0.06, false); t.rotation.y = s * 1.2; }
+  }
+  { // Pirate Jack: black tricorn hat with a skull
+    const g = grp('tricorn'); g.position.y = 0.1;
+    const brim = addMesh(g, new THREE.CylinderGeometry(0.43, 0.43, 0.05, 28), blackM, 0, 0.08, -0.01); brim.scale.set(1, 1, 0.78);
+    const cr = addMesh(g, new THREE.CylinderGeometry(0.27, 0.34, 0.22, 22), blackM, 0, 0.2, 0.0);
+    addMesh(g, new THREE.TorusGeometry(0.335, 0.016, 6, 30), goldM, 0, 0.1, 0, false).rotation.x = Math.PI / 2;
+    const sk = addMesh(g, new THREE.SphereGeometry(0.045, 10, 8), whiteM2, 0, 0.2, -0.325, false); sk.scale.set(1, 1, 0.4);
+    for (const s of [-1, 1]) addMesh(g, new THREE.SphereGeometry(0.011, 6, 6), blackM, s * 0.016, 0.205, -0.343, false);
+    for (const s of [-1, 1]) { const bn = addMesh(g, new THREE.BoxGeometry(0.1, 0.015, 0.012), whiteM2, 0, 0.165, -0.335, false); bn.rotation.z = s * 0.45; }
+    for (const s of [-1, 1]) { const up = addMesh(g, new THREE.ConeGeometry(0.1, 0.18, 4), blackM, s * 0.4, 0.13, 0.0); up.rotation.z = -s * 0.9; up.scale.z = 0.6; }
+  }
+  { // Robo Runner: visor, glowing eyes, mouth grill, antenna and side modules
+    const g = grp('robot');
+    addMesh(g, new THREE.BoxGeometry(0.5, 0.17, 0.07), blueM, 0, 0.0, -0.3, false);
+    for (const s of [-1, 1]) addMesh(g, new THREE.SphereGeometry(0.045, 12, 8), glowCyan, s * 0.12, 0.0, -0.338, false).scale.set(1.2, 0.8, 0.4);
+    addMesh(g, new THREE.BoxGeometry(0.24, 0.075, 0.05), steelM, 0, -0.14, -0.295, false);
+    for (let i = 0; i < 4; i++) addMesh(g, new THREE.BoxGeometry(0.012, 0.05, 0.02), blackM, -0.075 + i * 0.05, -0.14, -0.322, false);
+    addMesh(g, new THREE.CylinderGeometry(0.012, 0.012, 0.3, 8), steelM, 0, 0.42, 0.0, false);
+    addMesh(g, new THREE.SphereGeometry(0.045, 12, 8), glowCyan, 0, 0.58, 0.0, false);
+    for (const s of [-1, 1]) { const m = addMesh(g, new THREE.CylinderGeometry(0.075, 0.075, 0.06, 14), blueM, s * 0.31, -0.02, 0.0, false); m.rotation.z = Math.PI / 2; }
+    const top = addMesh(g, new THREE.SphereGeometry(0.31, 24, 12, 0, Math.PI * 2, 0, Math.PI * 0.42), steelM, 0, 0.03, 0.0, false); top.scale.set(1, 0.97, 0.97);
+  }
+  { // Robo Runner: chest lights
+    const g = grp('chest', pivot);
+    [[0.14, -0.203], [0.24, -0.197], [0.34, -0.19]].forEach(p => addMesh(g, new THREE.SphereGeometry(0.026, 10, 8), glowCyan, 0, p[0], p[1], false));
+  }
+  { // Mummy Run: bandages round the head, dark eye gap with green eyes, loose tails
+    const g = grp('mummy');
+    frontBand(g, S('#2a2118', 0.9), -0.02, 0.1, 0.303, 2.9);
+    for (const s of [-1, 1]) addMesh(g, new THREE.SphereGeometry(0.03, 10, 8), glowGreen, s * 0.1, -0.022, -0.3, false).scale.set(1, 1.1, 0.3);
+    [[-0.17, 0], [-0.1, 1], [0.06, 0], [0.12, 1], [0.18, 0], [0.24, 1]].forEach((p, k) => {
+      const y = p[0], r = Math.sqrt(Math.max(0.0036, 0.09 - y * y)) + 0.016;
+      const t = addMesh(g, new THREE.TorusGeometry(r, 0.024, 8, 36), p[1] ? wrapB : wrapA, 0, y, 0, false);
+      t.rotation.x = Math.PI / 2 + (k % 2 ? 0.14 : -0.14); t.rotation.y = k * 0.5;
+    });
+    const tl = new THREE.Group(); tl.position.set(0.18, 0.22, 0.2); g.add(tl);
+    for (let i = 0; i < 2; i++) { const t = addMesh(tl, new THREE.BoxGeometry(0.05, 0.02, 0.3), wrapA, i * 0.07, 0, 0.14, false); t.rotation.y = i * 0.3; }
+    acc.mummyT = [tl];
+  }
+  { // Mummy Run: bandages round the body
+    const g = grp('mwraps', pivot);
+    [0.0, 0.07, 0.14, 0.21, 0.28, 0.35, 0.42].forEach((y, k) => {
+      const r = y < 0.2 ? 0.24 : y < 0.3 ? 0.232 : y < 0.4 ? 0.215 : 0.185;
+      const t = addMesh(g, new THREE.TorusGeometry(r + 0.012, 0.022, 8, 36), k % 2 ? wrapB : wrapA, 0, y, 0, false);
+      t.rotation.x = Math.PI / 2 + (k % 2 ? 0.1 : -0.1); t.scale.set(1.05, 0.82, 1);
+    });
+  }
+  { // Beast Hunter: wolf ears, snout, fangs and angry red eyes
+    const g = grp('wolf');
+    for (const s of [-1, 1]) {
+      const e = addMesh(g, new THREE.ConeGeometry(0.12, 0.32, 6), furD, s * 0.18, 0.37, 0.0); e.rotation.z = -s * 0.28;
+      const ei = addMesh(g, new THREE.ConeGeometry(0.065, 0.2, 6), S('#c46a78', 0.7), s * 0.18, 0.36, -0.03, false); ei.rotation.z = -s * 0.28;
+    }
+    const sn = addMesh(g, new THREE.SphereGeometry(1, 20, 14), furD, 0, -0.1, -0.31); sn.scale.set(0.15, 0.1, 0.16);
+    addMesh(g, new THREE.SphereGeometry(0.035, 10, 8), blackM, 0, -0.065, -0.465, false);
+    for (const s of [-1, 1]) {
+      const f = addMesh(g, new THREE.ConeGeometry(0.018, 0.075, 6), fangM, s * 0.05, -0.165, -0.4, false); f.rotation.x = Math.PI;
+      const e = addMesh(g, new THREE.SphereGeometry(0.04, 12, 8), glowRed, s * 0.11, 0.025, -0.268, false); e.scale.set(1.25, 0.7, 0.4); e.rotation.z = s * -0.35;
+      const br = addMesh(g, new THREE.BoxGeometry(0.11, 0.025, 0.03), furD, s * 0.11, 0.075, -0.262, false); br.rotation.z = s * 0.5;
+    }
+  }
+  { // Beast Hunter: bushy tail
+    const g = grp('wtail', pivot); g.position.set(0, 0.04, 0.2);
+    const a = new THREE.Group(); g.add(a);
+    addMesh(a, new THREE.SphereGeometry(0.07, 12, 10), furD, 0, 0, 0.06, false).scale.set(1, 1, 1.5);
+    const b = new THREE.Group(); b.position.set(0, 0, 0.2); a.add(b);
+    addMesh(b, new THREE.SphereGeometry(0.085, 12, 10), S('#536b8d', 0.8), 0, 0, 0.1, false).scale.set(1, 1, 1.7);
+    acc.wtailT = [a, b];
+  }
+
+
+  // ---- explorer team (Dax, Naya, Zoe, Bruno, Lila, Ren)
+  const hatTan = S('#a8854a', 0.8), hatBand = S('#4a3220', 0.7), featRed = S('#e04a3a', 0.6), featTeal = S('#2cc6c0', 0.6), capKhaki = S('#b9a56a', 0.8), capBand = S('#6a5a30', 0.7);
+  const ropeM = S('#c8a46a', 0.85), strapBrown = S('#5a3a1a', 0.8), gogM = S('#2a2a30', 0.5), lensGlass = new THREE.MeshBasicMaterial({ color: 0x7fe0ff, side: THREE.DoubleSide });
+  { // Explorer: wide drooping safari hat with a creased crown, band, buckle and a feather
+    const g = grp('safarihat'); g.position.y = 0.1; g.rotation.x = -0.05;
+    const hatShade = S('#8a6a38', 0.9), hatDark = S('#6a4c28', 0.85);
+    const br = addMesh(g, new THREE.SphereGeometry(0.5, 44, 12), hatTan, 0, 0.05, -0.01); br.scale.set(1, 0.07, 0.96);
+    const rim = addMesh(g, new THREE.TorusGeometry(0.487, 0.013, 8, 56), hatShade, 0, 0.03, -0.01, false); rim.rotation.x = Math.PI / 2; rim.scale.set(1, 0.96, 1);
+    const st = addMesh(g, new THREE.TorusGeometry(0.42, 0.005, 6, 56), hatShade, 0, 0.078, -0.01, false); st.rotation.x = Math.PI / 2; st.scale.set(1, 0.96, 1);
+    const cr = addMesh(g, lathe([[0.3, 0.04], [0.292, 0.12], [0.27, 0.2], [0.225, 0.262], [0.14, 0.292], [0, 0.298]]), hatTan, 0, 0, 0); cr.scale.set(0.96, 1, 1.1);
+    addMesh(g, new THREE.BoxGeometry(0.035, 0.018, 0.36), hatShade, 0, 0.292, 0, false);
+    for (const s of [-1, 1]) { const d = addMesh(g, new THREE.SphereGeometry(0.07, 12, 8), hatShade, s * 0.13, 0.285, 0, false); d.scale.set(0.9, 0.35, 2.2); }
+    const bd = addMesh(g, new THREE.TorusGeometry(0.296, 0.026, 8, 44), hatDark, 0, 0.1, 0, false); bd.rotation.x = Math.PI / 2; bd.scale.set(0.96, 1.1, 1);
+    addMesh(g, new THREE.BoxGeometry(0.055, 0.05, 0.016), goldM, 0, 0.1, -0.328, false);
+    const f = addMesh(g, new THREE.SphereGeometry(1, 10, 8), featRed, 0.26, 0.17, -0.12, false); f.scale.set(0.022, 0.15, 0.007); f.rotation.z = -0.6; f.rotation.x = 0.25;
+  }
+  { // Dax: coiled rope on the hip and a bag strap across the chest
+    const g = grp('rope', pivot);
+    for (let i = 0; i < 3; i++) { const t = addMesh(g, new THREE.TorusGeometry(0.075 - i * 0.006, 0.018, 8, 20), ropeM, 0.16, 0.05, -0.195 - i * 0.012, false); t.rotation.y = 0.15; }
+    const sb = addMesh(g, new THREE.BoxGeometry(0.06, 0.62, 0.02), strapBrown, -0.02, 0.26, -0.197, false); sb.rotation.z = 0.62;
+  }
+  { // Naya: feather headband
+    const g = grp('featherband');
+    const b = addMesh(g, new THREE.TorusGeometry(0.3, 0.022, 8, 40), S('#a0522d', 0.7), 0, 0.12, -0.005, false); b.rotation.x = Math.PI / 2 - 0.1;
+    [[featRed, 0.0], [featTeal, 0.1], [S('#f4f5ff', 0.5), -0.1]].forEach((p, i) => {
+      const f = addMesh(g, new THREE.SphereGeometry(1, 10, 8), p[0], -0.27 - i * 0.025, 0.2 + p[1] * 0.4, 0.04 + i * 0.04, false);
+      f.scale.set(0.028, 0.15, 0.012); f.rotation.z = 0.55 + i * 0.12;
+    });
+  }
+  { // Zoe: goggles pushed up on the forehead
+    const g = grp('goggles');
+    const st = addMesh(g, new THREE.TorusGeometry(0.303, 0.02, 8, 40), gogM, 0, 0.15, -0.005, false); st.rotation.x = Math.PI / 2 - 0.2;
+    for (const s of [-1, 1]) {
+      const r = addMesh(g, new THREE.TorusGeometry(0.075, 0.022, 10, 20), gogM, s * 0.105, 0.22, -0.255, false); r.rotation.x = -0.25;
+      const l = addMesh(g, new THREE.CircleGeometry(0.062, 16), lensGlass, s * 0.105, 0.22, -0.258, false); l.rotation.x = -0.25;
+    }
+  }
+  { // Ranger: khaki safari cap with seams, band, badge and a curved peak
+    const g = grp('safaricap'); g.position.set(0, 0.1, 0.005); g.rotation.x = -0.1;
+    const dome = addMesh(g, lathe([[0.318, 0.0], [0.314, 0.07], [0.29, 0.16], [0.23, 0.235], [0.12, 0.27], [0, 0.278]]), capKhaki, 0, 0, 0); dome.scale.set(1, 1, 1.04);
+    const bd = addMesh(g, new THREE.TorusGeometry(0.316, 0.02, 8, 44), capBand, 0, 0.012, 0, false); bd.rotation.x = Math.PI / 2; bd.scale.set(1, 1.04, 1);
+    for (let i = 0; i < 3; i++) { const sm = addMesh(g, new THREE.TorusGeometry(0.29, 0.004, 5, 40, Math.PI), capBand, 0, 0.0, 0, false); sm.rotation.y = i * Math.PI / 3; sm.scale.set(1, 0.95, 1); }
+    const br = addMesh(g, new THREE.SphereGeometry(0.25, 30, 12), capKhaki, 0, -0.004, -0.37); br.scale.set(1.1, 0.1, 1.0); br.rotation.x = 0.2;
+    const pk = addMesh(g, new THREE.TorusGeometry(0.255, 0.008, 6, 32, Math.PI), capBand, 0, -0.03, -0.38, false); pk.rotation.set(Math.PI / 2 + 0.2, 0, Math.PI); pk.scale.set(1.1, 1, 1);
+    addMesh(g, new THREE.CylinderGeometry(0.035, 0.035, 0.012, 14), goldM, 0, 0.12, -0.31, false).rotation.x = Math.PI / 2 - 0.35;
+    addMesh(g, new THREE.SphereGeometry(0.028, 10, 8), capBand, 0, 0.278, 0, false);
+  }
+  { // Lila: binoculars round the neck
+    const g = grp('binoc', pivot);
+    const st = addMesh(g, new THREE.TorusGeometry(0.17, 0.011, 6, 28), strapBrown, 0, 0.45, -0.01, false); st.rotation.x = Math.PI / 2; st.scale.set(1.05, 0.9, 1);
+    for (const s of [-1, 1]) { const c = addMesh(g, new THREE.CylinderGeometry(0.036, 0.04, 0.11, 12), gogM, s * 0.05, 0.27, -0.2); c.rotation.x = 0.25; }
+    addMesh(g, new THREE.BoxGeometry(0.06, 0.03, 0.03), gogM, 0, 0.27, -0.2, false);
+  }
+
+  { // Monk: red sash across the robe
+    const g = grp('sash', pivot);
+    const sb = addMesh(g, new THREE.BoxGeometry(0.1, 0.66, 0.022), accentM, -0.03, 0.26, -0.2, false); sb.rotation.z = 0.62;
+    addMesh(g, new THREE.SphereGeometry(0.05, 10, 8), accentM, 0.17, 0.0, -0.2, false);
   }
 
   // realistic sneakers: shaped leather upper, padded collar, tongue, laces, rubber toe cap, midsole and treaded outsole
@@ -2121,7 +2301,7 @@ const hero = (() => {
     return { hip, knee };
   }
 
-  const gloveMeshes = [];
+  const gloveMeshes = [], clawMeshes = [], wrapMeshes = [];
   // arms: puffy sleeves with teal cuffs and round mitten hands
   function arm(x, side) {
     const sh = new THREE.Group();
@@ -2136,9 +2316,16 @@ const hero = (() => {
     addMesh(elbow, new THREE.CylinderGeometry(0.074, 0.066, 0.2, 18), hoodTop, 0, -0.1, 0);
     const cuff = addMesh(elbow, new THREE.TorusGeometry(0.066, 0.024, 10, 20), hoodLow, 0, -0.205, 0, false);
     cuff.rotation.x = Math.PI / 2;
-    const hand = addMesh(elbow, new THREE.SphereGeometry(0.066, 16, 12), skin, 0, -0.27, 0, false);
-    hand.scale.set(1, 1.05, 0.9);
-    const th = addMesh(elbow, new THREE.SphereGeometry(0.028, 10, 8), skin, side * 0.055, -0.255, -0.04, false);
+    addMesh(elbow, new THREE.CylinderGeometry(0.037, 0.042, 0.1, 14), skin, 0, -0.225, 0, false);
+    const hand = addMesh(elbow, new THREE.SphereGeometry(0.066, 16, 12), skin, 0, -0.282, 0, false);
+    hand.scale.set(0.92, 1.0, 0.68);
+    for (let i = 0; i < 4; i++) {
+      const fx = (i - 1.5) * 0.034, fl = i === 1 || i === 2 ? 0.062 : 0.052;
+      const fg = new THREE.Group(); fg.position.set(fx, -0.325, -0.004); fg.rotation.x = 0.45; elbow.add(fg);
+      addMesh(fg, new THREE.CylinderGeometry(0.0125, 0.011, fl, 8), skin, 0, -fl / 2, 0, false);
+      addMesh(fg, new THREE.SphereGeometry(0.0115, 8, 6), skin, 0, -fl, 0, false);
+    }
+    const th = addMesh(elbow, new THREE.SphereGeometry(0.026, 10, 8), skin, side * 0.058, -0.285, -0.03, false); th.scale.set(0.9, 1.5, 0.9); th.rotation.z = side * 0.35;
     { // black fingerless glove (only shown for heroes that wear them)
       const gm = S('#16161a', 0.45), gp = S('#3a3a44', 0.4);
       const g1 = addMesh(elbow, new THREE.SphereGeometry(0.07, 16, 12), gm, 0, -0.272, 0, false); g1.scale.set(1.04, 1.0, 0.95);
@@ -2146,6 +2333,8 @@ const hero = (() => {
       const g3 = addMesh(elbow, new THREE.BoxGeometry(0.07, 0.035, 0.02), gp, 0, -0.262, -0.07, false);
       [g1, g2, g3].forEach(m => { m.visible = false; gloveMeshes.push(m); });
     }
+    { const wm = S('#f4efe6', 0.8); for (const wy of [-0.2, -0.13]) { const wr = addMesh(elbow, new THREE.TorusGeometry(0.072, 0.016, 8, 18), wm, 0, wy, 0, false); wr.rotation.x = Math.PI / 2; wr.visible = false; wrapMeshes.push(wr); } }
+    { const cm = S('#e5eaf2', 0.4); for (let i = 0; i < 3; i++) { const cl = addMesh(elbow, new THREE.ConeGeometry(0.014, 0.075, 6), cm, (i - 1) * 0.035, -0.352, -0.03, false); cl.rotation.x = Math.PI; cl.visible = false; clawMeshes.push(cl); } }
     return { sh, elbow };
   }
   const L = leg(-0.125), R = leg(0.125);
@@ -2178,14 +2367,14 @@ const hero = (() => {
   const B = { sx: 1, sy: 1, torso: 1.05, shoulder: 0.3, hipx: 0.125 }, G = { sx: 0.94, sy: 0.97, torso: 0.93, shoulder: 0.27, hipx: 0.115 };
   const mk = (b, o) => Object.assign({}, b, o);
   const CHARS = [
-    mk(B, { name: 'Ravi', title: 'Trail Scout', tag: 'Boy', cost: 0, hs: 1.08, skin: '#f3b590', hair: '#5b2f1c', brow: '#3a1c10', lip: '#8a3a30', parts: ['bigeyes', 'spiky', 'gloves'], out: O('#d92b2b', '#f6f4ee', '#2b63b5', '#d93a3a') }),
-    mk(G, { name: 'Mira', title: 'Jungle Ranger', tag: 'Girl', cost: 0, skin: '#c98a64', hair: '#1b1412', brow: '#150e0c', lip: '#c24a64', parts: ['pony', 'band', 'lashes', 'earrings', 'gloves', 'bigeyes'], out: O('#2f8f5a', '#f2c94c', '#5a4630', '#8a5a2a') }),
+    mk(B, { name: 'Explorer', title: 'Jungle Explorer', tag: 'Hero', sx: 0.96, sy: 1.1, cost: 0, skin: '#f1c29b', hair: '#4b3222', brow: '#3a2616', lip: '#8a3a30', parts: ['safarihat', 'rope'], out: O('#c2a878', '#6b4f2a', '#9a8454', '#4a3525') }),
+    mk(B, { name: 'Tribal', title: 'Tribal Runner', tag: 'Hero', hairStyle: 'long', sx: 0.94, sy: 1.12, cost: 0, skin: '#b97a56', hair: '#241914', brow: '#150e0c', lip: '#7a3a2e', parts: ['longhair', 'featherband'], out: O('#d9b382', '#d94e28', '#b08a5a', '#4a3525') }),
     mk(B, { name: 'Arjun', title: 'Cave Explorer', tag: 'Boy', cost: 4000, sy: 1.03, skin: '#8d5a3c', hair: '#2a1c14', brow: '#1a1008', lip: '#5a2a26', parts: ['beanie', 'glasses', 'pack', 'gloves'], out: O('#d9822b', '#3a2a1a', '#2f3a4a', '#e0c070') }),
     mk(G, { name: 'Sara', title: 'Sky Voyager', tag: 'Girl', cost: 6000, sy: 0.98, skin: '#f1c8a6', hair: '#d8a64a', brow: '#7a5226', lip: '#d0607a', parts: ['longhair', 'lashes', 'skirt', 'clip', 'gloves', 'bigeyes'], out: O('#3a7bd5', '#f4f8ff', '#3a7bd5', '#ffffff') }),
-    mk(B, { name: 'Rex', title: 'Jungle Commando', tag: 'Boy', cost: 9000, sx: 1.08, sy: 1.06, torso: 1.12, shoulder: 0.33, hipx: 0.135, skin: '#b97a56', hair: '#1a1a1a', brow: '#100c0a', lip: '#5a2a26', parts: ['helmet', 'vest', 'scar', 'gloves', 'bigeyes'], out: O('#5b6b3a', '#3f4b28', '#4a5530', '#2b2b2f') }),
+    mk(B, { name: 'Commando', title: 'Jungle Commando', tag: 'Hero', hairStyle: 'buzz', cost: 9000, sx: 1.06, sy: 1.1, torso: 1.16, shoulder: 0.34, hipx: 0.14, skin: '#d99b72', hair: '#4e3524', brow: '#2a1a10', lip: '#7a3a2e', parts: ['vest', 'band', 'stub'], out: O('#4f6238', '#2f3b22', '#3b4a2a', '#2b2b2f') }),
     mk(G, { name: 'Luna', title: 'Moon Huntress', tag: 'Girl', cost: 11000, skin: '#e8b898', hair: '#5a3a7a', brow: '#2a1a3a', lip: '#a03a6a', parts: ['hood', 'braids', 'lashes', 'gloves', 'bigeyes'], out: O('#3a2a5a', '#7a5ad0', '#1c1630', '#7a5ad0') }),
     mk(B, { name: 'Kai', title: 'Shadow Ninja', tag: 'Boy', cost: 15000, skin: '#d9a77c', hair: '#101010', brow: '#101010', lip: '#5a2a26', parts: ['mask', 'gloves', 'bigeyes'], out: O('#161618', '#c4161c', '#0e0e10', '#c4161c') }),
-    mk(G, { name: 'Zara', title: 'Pirate Captain', tag: 'Girl', cost: 19000, skin: '#b07a58', hair: '#3a1a10', brow: '#241008', lip: '#b03a40', parts: ['bandana', 'eyepatch', 'earrings', 'lashes', 'longhair', 'gloves'], accent: '#c4161c', out: O('#2a3a6a', '#e8d8a0', '#4a3020', '#2a1a10') }),
+    mk(B, { name: 'Scout', title: 'Tech Scout', tag: 'Hero', hairStyle: 'spiky', sx: 0.95, sy: 1.1, cost: 19000, skin: '#f4c7a1', hair: '#5c3a24', brow: '#3a2010', lip: '#a8503e', parts: ['goggles', 'pack', 'spiky'], out: O('#6d7c54', '#29b6f6', '#4a5638', '#4a3525') }),
     mk(B, { name: 'Finn', title: 'Sea Raider', tag: 'Boy', cost: 22500, skin: '#e8b890', hair: '#8a4a20', brow: '#5a3010', lip: '#7a3030', parts: ['bandana', 'eyepatch', 'stub', 'gloves'], accent: '#1c6ab0', out: O('#e8e0c8', '#7a3a1a', '#3a4a6a', '#3a2a1a') }),
     mk(B, { name: 'Dusty', title: 'Desert Cowboy', tag: 'Boy', cost: 27500, skin: '#d29a70', hair: '#5a3a1a', brow: '#3a2410', lip: '#7a3030', parts: ['cowboy', 'stub', 'gloves', 'bigeyes'], out: O('#b8651f', '#e8d8b0', '#3a4a7a', '#5a3a1a') }),
     mk(G, { name: 'Tabiya', title: 'Sweet Explorer', tag: 'Girl', cost: 32500, cute: 1, hs: 1.16, sx: 0.9, sy: 0.92, skin: '#ffe2d0', hair: '#8a4a28', brow: '#6a3a20', lip: '#ff5f86', parts: ['pigtails', 'bow', 'lashes', 'blush', 'gloves'], accent: '#ff6f9a', out: O('#ff8fb3', '#fff6fa', '#b99cff', '#ff6f9a') }),
@@ -2193,11 +2382,11 @@ const hero = (() => {
     mk(G, { name: 'Freya', title: 'Valkyrie Guard', tag: 'Girl', cost: 45000, sy: 1.0, skin: '#f4d0b0', hair: '#e8c060', brow: '#8a6a30', lip: '#c04a5a', parts: ['tiara', 'longhair', 'lashes', 'cape', 'gloves', 'bigeyes'], cape: '#b01c2c', out: O('#c8cdd6', '#e8b400', '#5a4a6a', '#e8b400') }),
     mk(B, { name: 'Rafsan', title: 'Relic Hunter', tag: 'Boy', cost: 52500, fat: 1, sx: 1.14, sy: 0.98, torso: 1.34, belly: 1.3, shoulder: 0.36, hipx: 0.15, skin: '#f6d6b8', hair: '#3a2410', brow: '#2a1808', lip: '#b8584a', parts: ['fedora', 'satchel', 'gloves', 'bigeyes'], out: O('#8a6a3a', '#e8d8a8', '#5a4a30', '#3a2a1a') }),
     mk(G, { name: 'Nova', title: 'Space Pioneer', tag: 'Girl', cost: 62500, skin: '#a8704c', hair: '#14101a', brow: '#100a0a', lip: '#b03a60', parts: ['space', 'lashes', 'gloves'], out: O('#f2f2f6', '#ff7a1c', '#d8d8e0', '#ff7a1c') }),
-    mk(B, { name: 'Merlin', title: 'Mystic Wizard', tag: 'Boy', cost: 72500, skin: '#e8c0a0', hair: '#d8d8e0', brow: '#b0b0b8', lip: '#8a4a4a', parts: ['wizard', 'beardw', 'cape', 'gloves', 'bigeyes'], cape: '#3a2a9a', out: O('#3a2a9a', '#ffd860', '#241a5a', '#6a4a2a') }),
+    mk(B, { name: 'Ranger', title: 'Wild Ranger', tag: 'Hero', sx: 0.96, sy: 1.1, cost: 72500, skin: '#c98a63', hair: '#3d271a', brow: '#2a1a10', lip: '#7a3a2e', parts: ['safaricap', 'binoc', 'pony'], out: O('#d8cfa8', '#556b2f', '#7a7a4a', '#4a3525') }),
     mk(G, { name: 'Willow', title: 'Forest Witch', tag: 'Girl', cost: 85000, skin: '#d8b090', hair: '#2a8a5a', brow: '#14402a', lip: '#7a2a6a', parts: ['witch', 'longhair', 'lashes', 'cape', 'gloves', 'bigeyes'], cape: '#1a1020', out: O('#4a2a6a', '#7aff9a', '#1a1020', '#7aff9a') }),
     mk(B, { name: 'Protic', title: 'Street Rebel', tag: 'Boy', cost: 100000, skin: '#c89070', hair: '#22d3ee', brow: '#1a2a30', lip: '#6a2a2a', parts: ['mohawk', 'shades', 'earrings', 'gloves'], out: O('#e8e8ee', '#ff3a8a', '#1c1c24', '#ff3a8a') }),
     mk(B, { name: 'Tanjil', title: 'Desert Prince', tag: 'Boy', cost: 117500, sx: 1.03, skin: '#b88058', hair: '#0e0a0a', brow: '#0e0a0a', lip: '#6a2a2a', parts: ['turban', 'stub', 'earrings', 'gloves', 'bigeyes'], out: O('#f4ecd8', '#e8b400', '#3a2a1a', '#e8b400') }),
-    mk(B, { name: 'Din', title: 'Sky Pilot', tag: 'Boy', cost: 137500, skin: '#d8a078', hair: '#4a3020', brow: '#2a1a10', lip: '#6a2a26', parts: ['aviator', 'gloves'], out: O('#6a4a2a', '#e8d8a0', '#4a5a3a', '#2a1a10') })
+    mk(B, { name: 'Monk', title: 'Temple Monk', tag: 'Hero', sx: 0.95, sy: 1.08, cost: 137500, bald: 1, accent: '#b71c1c', skin: '#d4966a', hair: '#d4966a', brow: '#3a2410', lip: '#7a3a2e', parts: ['sash'], out: O('#f57c00', '#b71c1c', '#e0701c', '#d8c8a0') })
   ];
   { const ALLC = CHARS.slice(); CHARS.length = 0; HERO_KEEP.forEach((o, n) => { const c = ALLC[o]; c.cost = HERO_COST[n]; CHARS.push(c); }); }
   function setChar(i) {
@@ -2206,12 +2395,19 @@ const hero = (() => {
     for (const k in acc) if (acc[k].isObject3D && k !== 'sword') acc[k].visible = c.parts.indexOf(k) >= 0;
     acc.sword.visible = gearOn;
     gloveMeshes.forEach(m => { m.visible = c.parts.indexOf('gloves') >= 0; });
+    clawMeshes.forEach(m => { m.visible = c.parts.indexOf('claws') >= 0; });
+    wrapMeshes.forEach(m => { m.visible = c.parts.indexOf('wristwrap') >= 0; });
+    { const hsT = c.hairStyle || 'short', nb = !c.bald;
+      hairBack.visible = nb; hairTop.visible = nb;
+      hairSides.forEach(m => { m.visible = nb && (hsT === 'short' || hsT === 'long'); });
+      hairFronts.forEach(m => { m.visible = nb && (hsT === 'short' || hsT === 'long'); }); }
+    skin.metalness = c.metal ? 0.55 : 0; skin.roughness = c.metal ? 0.3 : 0.5;
     accentM.color.copy(C(c.accent || '#c4161c')); capeM.color.copy(C(c.cape || '#6a2a8a'));
     skin.color.copy(C(c.skin)); hairM.color.copy(C(c.hair)); browM.color.copy(C(c.brow)); mouthM.color.copy(C(c.lip));
     rig.scale.set(1.02 * c.sx, 1.02 * c.sy, 1.02 * c.sx);
     upper.scale.x = c.torso; lower.scale.x = c.torso; hem.scale.x = c.torso;
     upper.scale.z = lower.scale.z = c.belly || 1; hem.scale.z = c.belly || 1;
-    const hs = Math.min(1.3, (c.hs || 1) * 1.14); head.scale.set((c.fat ? 1.12 : 1) * hs, (c.fat ? 0.98 : 1) * hs, (c.fat ? 1.08 : 1) * hs);
+    const hs = Math.min(1.3, (c.hs || 1) * (c.out && c.tag === 'Hero' ? 0.8 : 1.14)); head.position.y = c.tag === 'Hero' ? 0.585 + 0.31 * hs : 0.88; yoke.scale.x = 1.45 * (c.shoulder / 0.3); head.scale.set((c.fat ? 1.12 : 1) * hs, (c.fat ? 0.98 : 1) * hs, (c.fat ? 1.08 : 1) * hs);
     AL.sh.position.x = -c.shoulder; AR.sh.position.x = c.shoulder;
     L.hip.position.x = -c.hipx; R.hip.position.x = c.hipx;
   }
@@ -2222,6 +2418,9 @@ const hero = (() => {
     if (acc.longhair.visible) acc.longhair.rotation.x = air ? -0.25 : -(0.05 + 0.12 * c);
     if (acc.pack.visible) acc.pack.position.y = c * 0.012;
     if (acc.pigtails.visible) acc.pigSeg.forEach(t => { const sw = air ? 0.7 : 0.12 + 0.18 * Math.abs(c); t[0].rotation.z = t[3] * sw; t[1].rotation.z = t[3] * sw * 0.8; t[2].rotation.z = t[3] * sw * 0.6; });
+    if (acc.rband.visible) acc.rbandT[0].rotation.x = air ? -0.7 : -(0.12 + 0.3 * act + 0.15 * c);
+    if (acc.mummy.visible) acc.mummyT[0].rotation.x = air ? -0.6 : -(0.1 + 0.25 * act + 0.12 * c);
+    if (acc.wtail.visible) { acc.wtailT[0].rotation.x = air ? -0.7 : -(0.2 + 0.2 * act); acc.wtailT[0].rotation.y = Math.sin(ph) * 0.35 * act; acc.wtailT[1].rotation.y = Math.sin(ph - 0.8) * 0.4 * act; }
     if (acc.cape.visible) acc.cape.rotation.x = air ? -0.85 : -(0.12 + 0.3 * act + 0.12 * c);
   }
   { // cartoon ink outline: a slightly bigger black back-face shell behind every main body part (only the silhouette edge shows)
@@ -4801,6 +5000,10 @@ function faceIcon(c) {
   el(50, 66, 2.2, 3, 'rgba(0,0,0,.12)');
   if (!has('mask')) { g.beginPath(); g.arc(50, c.cute ? 69 : 70, c.cute ? 5.5 : 7, 0.2 * Math.PI, 0.8 * Math.PI); g.strokeStyle = c.lip; g.lineWidth = 2.4; g.lineCap = 'round'; g.stroke(); }
   if (has('scar')) { ln(66, 52, 70, 66, '#b5594e', 1.8); }
+  if (has('eyemask')) { g.fillStyle = '#14121f'; g.fillRect(24, 52, 52, 12); el(39, 58, 4.2, 2.6, '#b9a5ff'); el(61, 58, 4.2, 2.6, '#b9a5ff'); }
+  if (has('robot')) { g.fillStyle = '#167cce'; g.fillRect(25, 50, 50, 17); el(39, 58, 4.6, 3.2, '#28dfff'); el(61, 58, 4.6, 3.2, '#28dfff'); g.fillStyle = '#9bb6d0'; g.fillRect(40, 71, 20, 7); for (let k = 0; k < 4; k++) { g.fillStyle = '#14121f'; g.fillRect(43 + k * 4.5, 72, 1.6, 5); } ln(50, 28, 50, 12, '#9bb6d0', 2.2); el(50, 10, 4.2, 4.2, '#28dfff'); }
+  if (has('mummy')) { g.fillStyle = '#2a2118'; g.fillRect(24, 52, 52, 12); el(39, 58, 3.4, 2.8, '#70ff35'); el(61, 58, 3.4, 2.8, '#70ff35'); [[36, 0], [43, 1], [68, 0], [75, 1]].forEach(p => ln(24, p[0] + 2, 76, p[0] - 2, p[1] ? '#cdbb8e' : '#f3e5bf', 4.5)); }
+  if (has('wolf')) { poly([[24, 40], [28, 8], [44, 28]], '#27364f'); poly([[76, 40], [72, 8], [56, 28]], '#27364f'); el(50, 71, 14, 10, '#27364f'); el(50, 65, 4.5, 3.2, '#101014'); el(39, 56, 4.4, 2.6, '#ff3c32'); el(61, 56, 4.4, 2.6, '#ff3c32'); poly([[44, 76], [47, 76], [45.5, 83]], '#f1f3f8'); poly([[56, 76], [53, 76], [54.5, 83]], '#f1f3f8'); }
   if (has('earrings')) { el(24, 66, 2.4, 2.4, '#e8b400'); el(76, 66, 2.4, 2.4, '#e8b400'); }
   if (has('glasses')) { g.strokeStyle = '#1a1a1e'; g.lineWidth = 1.6; [39, 61].forEach(x => { g.beginPath(); g.arc(x, 58, 8, 0, 7); g.stroke(); }); ln(47, 57, 53, 57, '#1a1a1e', 1.6); }
   if (has('shades')) { [[30, 51], [54, 51]].forEach(r => { g.fillStyle = '#101014'; g.fillRect(r[0], r[1], 16, 9); }); ln(46, 54, 54, 54, '#101014', 2); }
@@ -4819,9 +5022,15 @@ function faceIcon(c) {
   if (has('mohawk')) { for (let k = 0; k < 7; k++) { const x = 28 + k * 7.3; poly([[x - 4, 30], [x, 6 + Math.abs(3 - k) * 3], [x + 4, 30]], c.hair); } }
   if (has('aviator')) { g.beginPath(); g.ellipse(50, 46, 29, 27, 0, Math.PI, Math.PI * 2); g.fillStyle = '#4a2a14'; g.fill(); g.fillRect(20, 44, 7, 22); g.fillRect(73, 44, 7, 22); [40, 60].forEach(x => { g.beginPath(); g.arc(x, 36, 6, 0, 7); g.fillStyle = '#bfe8ff'; g.fill(); g.strokeStyle = '#9aa0aa'; g.lineWidth = 2; g.stroke(); }); }
   if (has('turban')) { g.beginPath(); g.ellipse(50, 46, 30, 30, 0, Math.PI, Math.PI * 2); g.fillStyle = '#f4f4f6'; g.fill(); [30, 38, 45].forEach((y, k) => { g.beginPath(); g.ellipse(50, y + 2, 30 - k * 0.5, 5, 0, 0, Math.PI); g.strokeStyle = '#c8c8d0'; g.lineWidth = 1.6; g.stroke(); }); poly([[50, 28], [45, 36], [50, 42], [55, 36]], '#e8b400'); }
+  if (has('rband')) { g.fillStyle = '#e63232'; g.fillRect(24, 38, 52, 6); poly([[74, 40], [94, 32], [92, 48]], '#e63232'); }
+  if (has('tricorn')) { el(50, 40, 46, 9, '#14121f'); g.beginPath(); g.moveTo(30, 40); g.quadraticCurveTo(32, 12, 50, 17); g.quadraticCurveTo(68, 12, 70, 40); g.closePath(); g.fillStyle = '#14121f'; g.fill(); el(50, 28, 4.5, 4.5, '#f4f5ff'); g.fillStyle = '#e8b400'; g.fillRect(31, 38, 38, 3); }
+  if (has('safarihat')) { el(50, 40, 47, 8, '#a8854a'); g.beginPath(); g.moveTo(30, 40); g.quadraticCurveTo(32, 12, 50, 16); g.quadraticCurveTo(68, 12, 70, 40); g.closePath(); g.fillStyle = '#a8854a'; g.fill(); g.fillStyle = '#4a3220'; g.fillRect(31, 33, 38, 5); poly([[66, 24], [82, 8], [74, 28]], '#e04a3a'); }
+  if (has('safaricap')) { g.beginPath(); g.ellipse(50, 47, 28, 24, 0, Math.PI, Math.PI * 2); g.fillStyle = '#b9a56a'; g.fill(); el(50, 44, 31, 5, '#6a5a30'); el(50, 40, 8, 2, '#b9a56a'); }
+  if (has('goggles')) { g.fillStyle = '#2a2a30'; g.fillRect(23, 38, 54, 4); [38, 62].forEach(x => { el(x, 34, 9, 8, '#2a2a30'); el(x, 34, 6.2, 5.4, '#7fe0ff'); }); }
+  if (has('featherband')) { g.fillStyle = '#a0522d'; g.fillRect(24, 38, 52, 5); poly([[24, 40], [6, 52], [12, 58], [28, 44]], '#e04a3a'); poly([[24, 42], [4, 62], [10, 66], [28, 48]], '#2cc6c0'); }
   if (has('bandana')) { g.beginPath(); g.ellipse(50, 47, 28, 24, 0, Math.PI, Math.PI * 2); g.fillStyle = acc; g.fill(); el(80, 44, 5, 4, acc); }
   if (has('mask')) { g.fillStyle = '#c4161c'; g.fillRect(22, 36, 56, 8); el(80, 40, 5, 3.5, '#c4161c'); }
-  if (has('band')) { g.fillStyle = '#1f9aa0'; g.fillRect(24, 38, 52, 5); }
+  if (has('band')) { g.fillStyle = (c.out && c.out.low) || '#1f9aa0'; g.fillRect(24, 38, 52, 5); }
   if (has('tiara')) { g.beginPath(); g.arc(50, 52, 25, 1.18 * Math.PI, 1.82 * Math.PI); g.strokeStyle = '#e8b400'; g.lineWidth = 3; g.stroke(); poly([[50, 22], [46, 28], [50, 33], [54, 28]], '#c4161c'); }
   if (has('bob')) { g.fillStyle = '#e8b400'; g.fillRect(24, 38, 52, 5); }
   if (has('bow')) { poly([[62, 24], [46, 14], [46, 34]], '#ff6f9a'); poly([[62, 24], [80, 12], [80, 34]], '#ff6f9a'); el(63, 24, 5, 5, '#ff3f78'); }
