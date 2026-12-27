@@ -865,7 +865,7 @@ body.toon #game{filter:saturate(1.28) contrast(1.08)}
       <div class="hscroll">
         <div class="hsec">The goal</div>
         <div class="hrow"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20 12 4l8 16"/><path d="M8 14h8"/></svg></div><div><b>Run to survive</b><span>Run through the cursed scene until you reach the distance goal. Every level is a new scene and a little harder.</span></div></div>
-        <div class="hrow"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M5 21c1-4 4-6 7-6s6 2 7 6"/></svg></div><div><b>Do not get caught</b><span>A zombie chases you from behind. If it catches you the run is over, so keep moving and avoid every obstacle.</span></div></div>
+        <div class="hrow"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M5 21c1-4 4-6 7-6s6 2 7 6"/></svg></div><div><b>Do not get caught</b><span>A zombie chases you from behind. Hit one obstacle and it gets very close. Hit another and it catches you, so avoid every obstacle. Coins push it back.</span></div></div>
         <div class="hsec">Controls</div>
         <div class="hrow"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 12h16"/><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/></svg></div><div><b>Change lane</b><span>Swipe left or right. Keyboard: Left / Right or A / D.</span></div></div>
         <div class="hrow"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 20V5"/><path d="m6 11 6-6 6 6"/></svg></div><div><b>Jump</b><span>Swipe up or tap the screen. Keyboard: Up, W or Space.</span></div></div>
@@ -4019,7 +4019,7 @@ let runT = 0, shake = 0, canRestart = false, camBlend = 0, orb = 0.5, clock = 0,
 let lastScore = -1, lastCoins = -1;
 let selLevel = 1, cfg = levelCfg(1), missed = 0, lastProg = '';
 const GHOST_MAX = 6;
-let ghostGap = GHOST_MAX, deathGap = 1.2, ghostX = 0, invT = 0, hitT = 0, hbT = 0;
+let strikes = 0, ghostGap = GHOST_MAX, deathGap = 1.2, ghostX = 0, invT = 0, hitT = 0, hbT = 0;
 const JUMP_V = 10.5, GRAV = 28;
 let showAb = null, showY = 0;
 const ABSND = { sh: 'abil_power.mp3', dj: 'abil_air.mp3', sl: 'abil_life.mp3', rv: 'abil_revive.mp3' };
@@ -4040,7 +4040,7 @@ function reset() {
   carry.on = false;
   lane = 1; px = 0; py = 0; vy = 0; slideT = 0; slideK = 0; overT = 0; wasAir = false;
   speed = cfg.speed; dist = 0; coinCount = 0; magCoins = 0; missed = 0; spawnIn = 30; shake = 0; skelStage = 0; skelPend = false;
-  ghostGap = GHOST_MAX; ghostX = 0; invT = 0; hitT = 0; hbT = 0;
+  strikes = 0; ghostGap = GHOST_MAX; ghostX = 0; invT = 0; hitT = 0; hbT = 0;
   hero.pivot.rotation.set(0, 0, 0);
   hero.pivot.position.y = PIV;
   hero.root.rotation.z = 0; hero.root.rotation.x = 0;
@@ -4400,8 +4400,11 @@ function hitObstacle(o) {
     if (heroHP <= 0) die('boss'); else titanFx.roarT = 0.9;
     return;
   }
-  ghostGap -= 2.2;
-  if (ghostGap <= 1.2) die('caught');
+  // 1st hit: the zombie is right behind you. 2nd hit before you pull away again: it catches you.
+  if (ghostGap >= 4.5) strikes = 0;
+  strikes++;
+  if (strikes >= 2) { ghostGap = 1.1; die('caught'); return; }
+  ghostGap = Math.max(1.5, Math.min(ghostGap - 2.4, 1.9));
 }
 function die(why) {
   if (state !== 'playing') return;
@@ -4433,7 +4436,7 @@ function revive(kind) {
   hero.pivot.rotation.set(0, 0, 0); hero.pivot.position.y = PIV;
   hero.root.rotation.set(0, 0, 0); hero.root.scale.setScalar(1); hero.root.visible = true; blob.visible = true;
   hero.rig.rotation.y = 0;
-  ghostGap = GHOST_MAX;
+  ghostGap = GHOST_MAX; strikes = 0;
   if (cfg.boss) { heroHP = 3; renderHearts(); }
   state = 'playing';
   $('ovOver').hidden = true; $('hud').hidden = false; $('prog').hidden = false;
@@ -4792,7 +4795,7 @@ const heroLv = i => Math.max(0, Math.min(5, heroUp[i] | 0));
 function upCost(i) { const m = UPM[i] || 1; return Math.round(UP_BASE[heroLv(i)] * m); }
 const boostOn = { sh: false, dj: false, sl: false }, boostFree = { sh: false, dj: false, sl: false };
 let rwBoostKey = '';
-const BOOST = [['bsSh', 'sh', 300, '\u{1F6E1}\uFE0F', 'Power shield'], ['bsMg', 'dj', 400, '\u23EB', 'Air jump'], ['bsHs', 'sl', 500, '\u{1F49A}', 'Second life']];
+const BOOST = [['bsSh', 'sh', 1500, '\u{1F6E1}\uFE0F', 'Power shield'], ['bsMg', 'dj', 2000, '\u23EB', 'Air jump'], ['bsHs', 'sl', 2500, '\u{1F49A}', 'Second life']];
 const boostMul = () => 1 + Math.floor((selLevel - 1) / 100);
 function renderBoost() {
   const m = boostMul();
@@ -4871,7 +4874,7 @@ function tickCycles(dt) {
 function secondLife() {   // automatic: the hero stands up again where he fell
   carry.on = false; ghost.grabbed = false; ghost.lifted = false; ghost.bites = 0;
   hitT = 0; invT = slProt; slideT = 0; slideK = 0; vy = 0; py = 0;
-  ghostGap = GHOST_MAX;
+  ghostGap = GHOST_MAX; strikes = 0;
   if (cfg.boss) { heroHP = 3; renderHearts(); }
   shake = reduceMotion ? 0 : 0.5; sfx.win(); puff(px, 0.9, 0, 18, '#7affb0', 0.8, 4);
   try { showToast('<small>Second life!</small><b>Keep running</b>'); } catch (e) {}
