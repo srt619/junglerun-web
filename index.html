@@ -911,18 +911,30 @@ body.toon #game{filter:saturate(1.28) contrast(1.08)}
   </div>
 
   <div class="overlay" id="ovBackup" hidden>
-    <div class="panel">
+    <div class="panel pfp">
       <h2 class="calm">Profile</h2>
+      <button class="pfx" id="bkBack" type="button" aria-label="Close">&#10005;</button>
+      <div class="pfwrap">
+        <div class="pfside">
+          <button class="pftab on" data-pane="pfPaStats" type="button"><span class="pfic">&#127942;</span><b>Stats</b></button>
+          <button class="pftab" data-pane="pfPaName" type="button"><span class="pfic">&#128100;</span><b>Name</b></button>
+          <button class="pftab" data-pane="pfPaRef" type="button"><span class="pfic">&#129309;</span><b>Refer</b></button>
+          <button class="pftab" data-pane="pfPaSave" type="button"><span class="pfic">&#128190;</span><b>Restore</b></button>
+        </div>
+        <div class="pfmain">
+          <div class="pfpane" id="pfPaStats">
+            <div class="pfav" id="pfAv">P</div>
+            <div class="pfnm"><span id="pfShow">Player</span><button id="pfEdit" type="button" aria-label="Edit name">&#9998;</button></div>
+            <div class="pfstat big"><small>Season score</small><b id="pfScore">-</b></div>
+            <div class="pfrow2"><div class="pfstat"><small>Rank</small><b id="pfRank">-</b></div><div class="pfstat"><small>Level</small><b id="pfLvl">1</b></div></div>
+            <button class="pfplay" id="pfPlay" type="button">Play On &#9654;</button>
+          </div>
+          <div class="pfpane" id="pfPaName" hidden>
       <label class="name"><span>Your name</span><input id="pfName" maxlength="14" autocomplete="off" spellcheck="false" placeholder="Player"></label>
-      <p class="lbrules" style="margin-top:2px"><b>Save &amp; Restore:</b> your progress is saved online with this code. If you reinstall the game or change phone, enter the code to get everything back. Keep it secret and write it down.</p>
-      <div id="bkCode" class="none">Creating your code...</div>
-      <p class="lbrules" id="bkStat"></p>
-      <button class="go" id="bkNow" type="button">Save now</button>
-      <label class="name"><span>Restore code</span><input id="bkIn" maxlength="14" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="JR-XXXX-XXXX"></label>
-      <button class="go" id="bkRestore" type="button">Restore progress</button>
-      <p class="lbrules" id="bkMsg" style="color:#ffb3a0"></p>
-      <div class="rfbox">
-        <p class="lbrules"><b>Invite friends:</b> share your code. A friend types it once in Profile, sets a name and finishes a run, then he counts as invited. Season top-5 winners need <span id="rfNeed">2</span> invited friends to claim a prize.</p>
+            <p class="lbrules">Your name shows on the leaderboard. Use 2 to 14 letters.</p>
+          </div>
+          <div class="pfpane" id="pfPaRef" hidden>
+        <p class="lbrules"><b>Invite friends:</b> share your code. A friend types it once in Profile, sets a name and finishes a run, then he counts as invited. There is no limit: invite as many friends as you like. Season top-5 winners need at least <span id="rfNeed">2</span> invited friends to claim a prize.</p>
         <div id="rfCode" class="none">Loading your code...</div>
         <button class="go" id="rfShare" type="button">Share my code</button>
         <p class="lbrules" id="rfCount">Invited friends: 0 / 2</p>
@@ -930,9 +942,60 @@ body.toon #game{filter:saturate(1.28) contrast(1.08)}
         <button class="go" id="rfApply" type="button">Apply friend's code</button>
         <p class="lbrules" id="rfMsg" style="color:#ffb3a0"></p>
       </div>
-      <button class="ghost" id="bkBack" type="button">Back</button>
+          <div class="pfpane" id="pfPaSave" hidden>
+      <p class="lbrules" style="margin-top:2px"><b>Save &amp; Restore:</b> your progress is saved online with this code. If you reinstall the game or change phone, enter the code to get everything back. Keep it secret and write it down.</p>
+      <div id="bkCode" class="none">Creating your code...</div>
+      <p class="lbrules" id="bkStat"></p>
+      <button class="go" id="bkNow" type="button">Save now</button>
+      <label class="name"><span>Restore code</span><input id="bkIn" maxlength="14" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="JR-XXXX-XXXX"></label>
+      <button class="go" id="bkRestore" type="button">Restore progress</button>
+      <p class="lbrules" id="bkMsg" style="color:#ffb3a0"></p>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
+  <style>
+  #ovBackup .pfp{max-width:380px;padding-top:30px}
+  #ovBackup .pfx{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:3px solid #fff;background:linear-gradient(180deg,#ff6a5a,#c4180c);color:#fff;font:700 18px/1 var(--font-ui);cursor:pointer;box-shadow:0 3px 0 #5a0c06;padding:0;z-index:3}
+  .pfwrap{display:flex;gap:8px;align-items:stretch;min-height:300px}
+  .pfside{flex:0 0 84px;display:flex;flex-direction:column;gap:8px}
+  .pftab{appearance:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:9px 4px;border-radius:14px;border:2px solid #20110a;background:linear-gradient(180deg,#8a5a2e,#5e3a18);color:#fff0cf;font-family:var(--font-ui);flex:1}
+  .pftab b{font-size:12px;letter-spacing:.04em}.pftab .pfic{font-size:22px;line-height:1}
+  .pftab.on{background:linear-gradient(180deg,#ffe27a,#ffb41f);color:#3a2000;border-color:#7a4a00}
+  .pfmain{flex:1;min-width:0;background:#f6e6c0;border:2px solid #7a4a1a;border-radius:14px;padding:10px;color:#3a2410;overflow:hidden}
+  .pfpane{display:flex;flex-direction:column;gap:8px}.pfpane[hidden]{display:none}
+  .pfmain .lbrules{color:#5a3a1a;opacity:1}
+  .pfmain .name{display:flex;flex-direction:column;align-items:stretch;gap:4px}
+  .pfmain .name input{width:100%;box-sizing:border-box}
+  .pfmain .go{font-size:14px;letter-spacing:.06em;padding:12px 8px;line-height:1.15}
+  .pfmain .lbrules{font-size:12px;line-height:1.4}
+  .pfmain .name span{color:#5a3a1a}.pfmain .name input{color:#3a2410;background:rgba(255,255,255,.55);border-color:#b98a4a}
+  .pfmain #bkCode,.pfmain #rfCode{color:#3a2410;border-color:#b98a4a;background:rgba(255,255,255,.5)}
+  .pfmain #rfCount{color:#8a4a00}
+  .pfav{width:76px;height:76px;border-radius:50%;margin:2px auto 0;display:flex;align-items:center;justify-content:center;font:800 36px var(--font-ui);color:#fff;background:radial-gradient(circle at 35% 30%,#59b8ff,#1f6fd1);border:5px solid #ffc83a;box-shadow:0 3px 0 #7a4a00}
+  .pfnm{display:flex;align-items:center;justify-content:center;gap:8px;font:800 17px var(--font-ui);color:#4a2a10}
+  .pfnm span{max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pfnm button{appearance:none;width:28px;height:28px;border-radius:8px;border:2px solid #7a4a00;background:linear-gradient(180deg,#ffe27a,#ffb41f);color:#3a2000;cursor:pointer;font-size:14px;padding:0}
+  .pfstat{background:#5e3a18;color:#fff0cf;border-radius:12px;padding:8px 6px;text-align:center;flex:1}
+  .pfstat small{display:block;font-size:11px;opacity:.85;letter-spacing:.06em}.pfstat b{display:block;font:800 20px var(--font-ui);margin-top:2px}
+  .pfstat.big b{font-size:26px;color:#ffd23a}
+  .pfrow2{display:flex;gap:8px}
+  .pfplay{appearance:none;cursor:pointer;border:3px solid #1d6a0e;border-radius:14px;background:linear-gradient(180deg,#8cf04a,#33b617);color:#fff;font:800 18px var(--font-ui);letter-spacing:.04em;padding:12px;text-shadow:0 2px 0 #1d6a0e;box-shadow:0 3px 0 #1d6a0e;margin-top:2px}
+  </style>
+  <script>
+  (function () {
+    var ov = document.getElementById('ovBackup'), tabs = document.querySelectorAll('#ovBackup .pftab');
+    function show(id) {
+      Array.prototype.forEach.call(tabs, function (t) { t.classList.toggle('on', t.getAttribute('data-pane') === id); });
+      ['pfPaStats', 'pfPaName', 'pfPaRef', 'pfPaSave'].forEach(function (p) { document.getElementById(p).hidden = p !== id; });
+    }
+    Array.prototype.forEach.call(tabs, function (t) { t.addEventListener('click', function () { show(t.getAttribute('data-pane')); }); });
+    document.getElementById('pfEdit').addEventListener('click', function () { show('pfPaName'); try { document.getElementById('pfName').focus(); } catch (e) {} });
+    document.getElementById('pfPlay').addEventListener('click', function () { document.getElementById('bkBack').click(); });
+    new MutationObserver(function () { if (!ov.hidden) show('pfPaStats'); }).observe(ov, { attributes: true, attributeFilter: ['hidden'] });
+  })();
+  </script>
 
   <div class="overlay" id="ovRules" hidden>
     <div class="panel">
@@ -950,7 +1013,7 @@ body.toon #game{filter:saturate(1.28) contrast(1.08)}
         <li>Only runs played online count.</li></ul>
         <h3>CLAIMING</h3>
         <ul><li>Winners can claim from the 28th to the 30th (to the end of the month in February). After that the prize expires.</li>
-        <li>You must have invited 2 friends (Profile &gt; Invite friends). A friend counts after he sets a name and finishes a run.</li>
+        <li>You must have invited at least 2 friends (Profile &gt; Invite friends). There is no limit on how many friends you can invite. A friend counts after he sets a name and finishes a run.</li>
         <li>Payment: Binance Pay ID or Nagad number (Bangladesh).</li>
         <li>Winners who claim in time are paid by the 10th of the next month.</li>
         <li>Send a short screen recording of your run to @tanjil_islam on Telegram.</li></ul>
@@ -5129,7 +5192,21 @@ function openBackup() {
   $('setpop').hidden = true; $('pfName').value = pname === 'Player' ? '' : pname; menuView = 'backup'; $('bkMsg').textContent = ''; $('bkIn').value = '';
   $('ovStart').hidden = true; $('ovBackup').hidden = false; bkShow();
   $('rfMsg').textContent = ''; $('rfIn').value = ''; rfShow(); rfLoad();
+  pfRefresh(); lbFetch().then(pfRefresh).catch(() => {});
   if (store.get('bkat', 0)) { store.set('bkSeen', 1); bkPulse(); }
+}
+function pfRefresh() {
+  try {
+    const nmOk = lbNameOk();
+    $('pfShow').textContent = pname || 'Player';
+    $('pfAv').textContent = ((pname && pname !== 'Player' ? pname : 'P').trim().charAt(0) || 'P').toUpperCase();
+    const live = !!(lbData && lbData.live !== false);
+    $('pfScore').textContent = live && lbData.myTotal != null ? bn(lbData.myTotal) : '-';
+    let rk = 0;
+    if (live) { rk = lbData.myRank | 0; if (!rk && nmOk && lbData.top) { const i = lbData.top.findIndex(e => e.name === pname); rk = i >= 0 ? i + 1 : 0; } }
+    $('pfRank').textContent = rk ? '#' + rk : '-';
+    $('pfLvl').textContent = String(progress.unlocked | 0);
+  } catch (e) {}
 }
 function closeBackup() { $('ovBackup').hidden = true; $('ovStart').hidden = false; menuView = 'main'; }
 $('btnProfile').addEventListener('click', openBackup);
@@ -5175,7 +5252,7 @@ function rfShow() {
   el.className = rf && rf.code ? '' : 'none';
   el.textContent = rf && rf.code ? rf.code : 'Needs internet. Open this screen online.';
   $('rfNeed').textContent = need;
-  $('rfCount').textContent = 'Invited friends: ' + (rf ? rf.invites | 0 : 0) + ' / ' + need;
+  { const inv = rf ? rf.invites | 0 : 0; $('rfCount').textContent = inv > need ? 'Invited friends: ' + inv + ' (enough to claim a prize)' : 'Invited friends: ' + inv + ' / ' + need; }
   const used = !!(rf && rf.applied);
   $('rfIn').disabled = used; $('rfApply').disabled = used;
   $('rfIn').placeholder = used ? 'Already used' : 'RF-XXXXXX';
@@ -5205,7 +5282,7 @@ $('rfApply').addEventListener('click', () => {
 $('btnNews').addEventListener('click', openNews);
 $('newsBack').addEventListener('click', closeNews);
 newsDot();
-$('pfName').addEventListener('input', e => { pname = e.target.value.trim().slice(0, 14) || 'Player'; store.set('name', pname); });
+$('pfName').addEventListener('input', e => { pname = e.target.value.trim().slice(0, 14) || 'Player'; store.set('name', pname); pfRefresh(); });
 $('pfName').addEventListener('change', () => { try { lbFlush(); } catch (e) {} });
 $('bkNow').addEventListener('click', () => {
   const m = $('bkMsg'); m.style.color = '#ffe9a8'; m.textContent = 'Saving...';
@@ -5364,7 +5441,7 @@ function openClaim() {
 function claimInv() {
   if (!lbData) return;
   const need = lbData.refNeed != null ? lbData.refNeed : 2, have = lbData.invites | 0;
-  $('clInv').textContent = need > 0 ? 'Invited friends: ' + have + ' / ' + need + (have < need ? '. Invite ' + (need - have) + ' more in Profile to claim your prize.' : ' \u2713') : '';
+  $('clInv').textContent = need > 0 ? 'Invited friends: ' + have + (have > need ? '' : ' / ' + need) + (have < need ? '. Invite ' + (need - have) + ' more in Profile to claim your prize.' : ' \u2713') : '';
   $('btnClaimSend').disabled = have < need;
 }
 function closeClaim() { $('ovClaim').hidden = true; $('ovBoard').hidden = false; menuView = 'board'; renderWin(); }
