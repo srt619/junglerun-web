@@ -626,6 +626,55 @@ body.toon #game{filter:saturate(1.28) contrast(1.08)}
 #ovShop .note{min-height:12px;font-size:10.5px!important;margin:0}
 #ovShop .ghost{padding:9px 14px;font-size:11px}
 #ovShop{padding-bottom:max(8px,env(safe-area-inset-bottom,0px))}
+#shopShow{position:absolute;left:0;right:0;top:0;height:50%;pointer-events:none;z-index:1}
+#shopShow .ssL,#shopShow .ssR{position:absolute;top:36%;width:29%;font:700 11.5px/1.3 var(--cond,sans-serif);color:#ffe9b0;background:rgba(32,16,6,.66);border:2px solid #2e1809;border-radius:12px;padding:7px 9px;text-shadow:0 1px 0 #000;box-shadow:0 3px 0 rgba(0,0,0,.35)}
+#shopShow .ssL{left:8px;text-align:left}
+#shopShow .ssR{right:8px;text-align:right}
+#shopShow .ssL:empty,#shopShow .ssR:empty{display:none}
+#shopShow .ssL b{display:block;font-size:13px;color:#ffd23a;margin-bottom:2px}
+#shopShow i{font-style:normal;letter-spacing:2px;font-size:10px;color:#ffd878}
+#shopShow em{font-style:normal;display:block;margin-top:3px;color:#9be37a}
+#shopShow .ssName{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);text-align:center;background:rgba(32,16,6,.74);border:2px solid #2e1809;border-radius:14px;padding:5px 16px 6px;min-width:46%;max-width:92%;box-shadow:0 3px 0 rgba(0,0,0,.35)}
+#shopShow .ssName b{display:block;font-size:20px;color:#ffd23a;letter-spacing:.05em;line-height:1.1;text-transform:uppercase;text-shadow:0 2px 0 #3a1404}
+#shopShow .ssName small{display:block;font-size:9px;color:#d8c8a8;letter-spacing:.14em;text-transform:uppercase}
+#shopShow .pr{display:inline-flex;align-items:center;gap:4px;margin-top:3px;font-size:15px;font-weight:800;color:#fff}
+#shopShow .ssA{display:none;font-size:11px;color:#ffe9b0}
+#ovShop .card .ab{display:none}
+#ovShop .panel.hp{width:min(94vw,400px);padding:10px 12px;gap:8px}
+.hpanel{display:flex;flex-direction:column;gap:7px;text-align:left;color:#f3e3c2}
+.hpTop{display:flex;justify-content:space-between;align-items:center;font-size:10px;letter-spacing:.16em;color:#e8cfa0;font-weight:700;text-shadow:0 1px 0 #2a1204}
+.hpBadge{border-radius:99px;padding:3px 11px;font-size:10px;letter-spacing:.06em;border:2px solid #20110a;font-weight:800}
+.hpBadge.ok{background:#5aa83c;color:#10300a}
+.hpBadge.on{background:#7be05a;color:#0c2a06}
+.hpBadge.lock{background:#ffd23a;color:#4a2400}
+.hpName{font:900 30px/1 var(--font-ui,sans-serif);color:#fff0cf;text-shadow:0 3px 0 #3a1404}
+.hpSub{font-size:12px;color:#ffd23a;font-weight:700;text-shadow:0 1px 0 #2a1204}
+.hpDesc{font-size:12.5px;color:#f3e3c2;line-height:1.35;text-shadow:0 1px 0 #2a1204}
+.hpStats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.hpT{background:rgba(30,15,5,.55);border:2px solid #20110a;border-radius:12px;padding:7px 8px;display:flex;flex-direction:column;gap:3px;min-width:0;justify-content:space-between}
+.hpT small{font-size:8.5px;letter-spacing:.12em;color:#d9b98a}
+.hpT b{font-size:12px;color:#fff0cf;line-height:1.15}
+.hpT .bar{display:block;height:6px;border-radius:9px;background:rgba(0,0,0,.45);overflow:hidden}
+.hpT .bar u{display:block;height:100%;background:linear-gradient(90deg,#ffd23a,#ffa800);text-decoration:none}
+.hpUpB{appearance:none;cursor:pointer;border:2px solid #8a5200;border-radius:9px;background:linear-gradient(180deg,#fff08a,#ffd21a 48%,#ffa800);color:#4a2400;font:800 11px/1 var(--font-ui,sans-serif);padding:6px 4px}
+.hpEff{font-size:11.5px;color:#ffd878;min-height:15px;text-shadow:0 1px 0 #2a1204}
+.hpBuy{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.hpBuy small{font-size:9px;letter-spacing:.14em;color:#d9b98a;display:block}
+.hpBuy b{display:inline-flex;align-items:center;font-size:24px;font-weight:900;color:#fff0cf;line-height:1.1;text-shadow:0 2px 0 #3a1404}
+.hpBtn{appearance:none;cursor:pointer;border-radius:12px;padding:12px 18px;font:800 13px/1 var(--font-ui,sans-serif);border:3px solid;min-width:112px}
+.hpBtn.sel{background:linear-gradient(180deg,#8a5a2e,#5e3a18);color:#fff0cf;border-color:#20110a;box-shadow:0 3px 0 #20110a;text-shadow:0 1px 2px #000}
+.hpBtn.use{background:linear-gradient(180deg,#b6f08a,#5fc03a 52%,#3f9a24);color:#0c2a06;border-color:#1f5a14;box-shadow:0 4px 0 #1f5a14,0 8px 14px rgba(0,0,0,.35)}
+.hpBtn.buy{background:linear-gradient(180deg,#fff08a,#ffd21a 48%,#ffa800);color:#4a2400;border-color:#8a5200;box-shadow:0 4px 0 #8a5200,0 8px 14px rgba(0,0,0,.35)}
+.hpNav{display:flex;align-items:center;gap:6px}
+.hpArrow{appearance:none;cursor:pointer;flex:0 0 36px;height:36px;border-radius:11px;background:linear-gradient(180deg,#8a5a2e,#5e3a18);border:2px solid #20110a;color:#fff0cf;font-size:18px;line-height:1;box-shadow:0 3px 0 #20110a}
+.hpPN{display:flex;gap:8px}
+.hpGo{appearance:none;cursor:pointer;flex:1;min-width:0;border-radius:11px;padding:9px 8px;font:700 12px/1 var(--font-ui,sans-serif);background:rgba(30,15,5,.55);border:2px solid #20110a;color:#f3e3c2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+.hpGo.r{text-align:right}
+.hpPg{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;color:#fff0cf;font-size:12px}
+.hpDots{display:flex;gap:6px}
+.hpDots i{width:7px;height:7px;border-radius:50%;background:rgba(255,240,207,.3)}
+.hpDots i.on{width:18px;border-radius:9px;background:#ffd23a}
+@media (min-aspect-ratio:11/10){#shopShow{width:42%;right:auto;height:100%}#shopShow .ssL,#shopShow .ssR{display:none}#shopShow .ssA{display:block}#shopShow .ssName{bottom:12px}}
 #ovGallery{pointer-events:auto;touch-action:none}
 #ovGallery .panel{width:min(92vw,340px);padding:8px 10px 8px;gap:6px}
 #ovGallery h2{font-size:20px}
@@ -823,7 +872,7 @@ body.toon #game{filter:saturate(1.28) contrast(1.08)}
       <p class="newbest" id="newBest" hidden>New best score!</p>
       <p class="best" id="sBest"></p>
       <p class="best" id="overRank" hidden></p>
-      <button class="go" id="btnRevive" type="button" hidden>Watch an ad: keep going!</button>
+      <button class="go" id="btnRevive" type="button" hidden>Keep going FREE: watch an ad</button>
       <button class="go" id="btnReviveCoin" type="button" hidden>Use coins: keep going!</button>
       <button class="go" id="btnAgain" type="button">Run again</button>
       <button class="ghost" id="btnOverMenu" type="button">Level menu</button>
@@ -831,10 +880,12 @@ body.toon #game{filter:saturate(1.28) contrast(1.08)}
   </div>
 
   <div class="overlay bottom" id="ovShop" hidden>
+    <div id="shopShow" aria-hidden="true"><div class="ssL" id="ssL"></div><div class="ssR" id="ssR"></div><div class="ssName" id="ssName"></div></div>
     <div class="panel">
       <div class="phead"><h2 class="calm">Shop</h2><div class="wal"><span class="coin"></span><b id="shopCoins">0</b></div></div>
       <div class="tabs"><button type="button" id="tabHeroes" class="tab on">Heroes</button><button type="button" id="tabSkins" class="tab">Outfits</button></div>
       <div class="cards" id="skinCards"></div>
+      <div class="hpanel" id="heroPanel" style="display:none"></div>
       <p class="note" id="shopMsg"></p>
       <button class="ghost" id="btnShopBack" type="button">Back</button>
     </div>
@@ -1990,6 +2041,14 @@ const hero = (() => {
       sp.rotation.z = -0.5 * Math.cos(th) * (r ? 1 : 0); sp.rotation.x = 0.5 * Math.sin(th) * (r ? 1 : 0);
     }
   }
+  { // swept-up quiff at the front
+    const g = grp('quiff');
+    const spec = [[-0.1, 0.25, -0.1, 0.5, 0.34, 0.5], [-0.03, 0.29, -0.15, 0.75, 0.38, 0.4], [0.05, 0.3, -0.16, 0.9, 0.34, 0.3], [0.12, 0.26, -0.11, 0.6, 0.3, 0.45]];
+    for (const [x, y, z, rx, r, rz] of spec) {
+      const t = addMesh(g, new THREE.SphereGeometry(0.07, 12, 10), hairM, x, y, z, false);
+      t.scale.set(0.9, 0.8, 1.9); t.rotation.set(-rx, 0, rz * (x < 0 ? 1 : -1));
+    }
+  }
   { // dark shades
     const g = grp('shades');
     for (const s of [-1, 1]) {
@@ -2367,7 +2426,7 @@ const hero = (() => {
   const B = { sx: 1, sy: 1, torso: 1.05, shoulder: 0.3, hipx: 0.125 }, G = { sx: 0.94, sy: 0.97, torso: 0.93, shoulder: 0.27, hipx: 0.115 };
   const mk = (b, o) => Object.assign({}, b, o);
   const CHARS = [
-    mk(B, { name: 'Explorer', title: 'Jungle Explorer', tag: 'Hero', sx: 0.96, sy: 1.1, cost: 0, skin: '#f1c29b', hair: '#4b3222', brow: '#3a2616', lip: '#8a3a30', parts: ['safarihat', 'rope'], out: O('#c2a878', '#6b4f2a', '#9a8454', '#4a3525') }),
+    mk(B, { name: 'Rio', title: 'Trail Runner', tag: 'Boy', cost: 0, skin: '#f2bd92', hair: '#6a3a1c', brow: '#4a2a14', lip: '#9a4a3a', parts: ['quiff', 'pack', 'bigeyes'], out: O('#d8352c', '#a82420', '#2f5fae', '#6b3f22') }),
     mk(B, { name: 'Tribal', title: 'Tribal Runner', tag: 'Hero', hairStyle: 'long', sx: 0.94, sy: 1.12, cost: 0, skin: '#b97a56', hair: '#241914', brow: '#150e0c', lip: '#7a3a2e', parts: ['longhair', 'featherband'], out: O('#d9b382', '#d94e28', '#b08a5a', '#4a3525') }),
     mk(B, { name: 'Arjun', title: 'Cave Explorer', tag: 'Boy', cost: 4000, sy: 1.03, skin: '#8d5a3c', hair: '#2a1c14', brow: '#1a1008', lip: '#5a2a26', parts: ['beanie', 'glasses', 'pack', 'gloves'], out: O('#d9822b', '#3a2a1a', '#2f3a4a', '#e0c070') }),
     mk(G, { name: 'Sara', title: 'Sky Voyager', tag: 'Girl', cost: 6000, sy: 0.98, skin: '#f1c8a6', hair: '#d8a64a', brow: '#7a5226', lip: '#d0607a', parts: ['longhair', 'lashes', 'skirt', 'clip', 'gloves', 'bigeyes'], out: O('#3a7bd5', '#f4f8ff', '#3a7bd5', '#ffffff') }),
@@ -4921,7 +4980,7 @@ const SKINS = [
   { name: 'Gold', cost: 8400, top: '#e8b400', low: '#fff3c0', dark: '#a87c00', pants: '#5a4210', c1: '#e8b400', c2: '#fff8e0', c3: '#fff3c0', shoe: '#fff3c0' }
 ];
 function applySkin(i) {
-  const hc = hero.chars[heroIdx], k = i === 0 && hc && hc.out ? hc.out : (SKINS[i] || SKINS[0]), m = hero.mats;
+  const hc = hero.chars[menuView === 'shop' ? heroPrev : heroIdx], k = i === 0 && hc && hc.out ? hc.out : (SKINS[i] || SKINS[0]), m = hero.mats;   // in the shop the previewed hero keeps its own colours
   m.hoodTop.color.copy(C(k.top)); m.hoodLow.color.copy(C(k.low)); m.hoodDark.color.copy(C(k.dark)); m.pants.color.copy(C(k.pants));
   m.capRed.color.copy(C(k.c1)); m.capWhite.color.copy(C(k.c2)); m.capTeal.color.copy(C(k.c3)); m.shoe.color.copy(C(k.shoe));
 }
@@ -5051,50 +5110,11 @@ function renderShop() {
   $('tabHeroes').className = 'tab' + (shopTab === 'heroes' ? ' on' : '');
   $('tabSkins').className = 'tab' + (shopTab === 'skins' ? ' on' : '');
   box.innerHTML = '';
+  box.style.display = shopTab === 'heroes' ? 'none' : '';
+  $('heroPanel').style.display = shopTab === 'heroes' ? '' : 'none';
+  $('ovShop').querySelector('.panel').classList.toggle('hp', shopTab === 'heroes');
   if (shopTab === 'heroes') {
-    hero.chars.forEach((k, i) => {
-      const has = heroOwned.indexOf(i) >= 0, on = heroIdx === i;
-      const c = document.createElement('div');
-      c.className = 'card' + (heroPrev === i ? ' sel' : '');
-      const ab = ABIL[i] || '', lv = heroLv(i);
-      c.innerHTML = '<div class="av"><img alt="' + k.name + '" src="' + faceIcon(k) + '"></div><b>' + k.name + '</b><small>' + k.title + '</small>' +
-        (ab ? '<div class="ab">' + ABN[ab][0] + ' ' + ABN[ab][1] + '<br>' + abTxt(ab, lv) + '<br><i>' + '\u25CF'.repeat(lv) + '\u25CB'.repeat(5 - lv) + '</i></div>' : '<div class="ab" style="color:var(--mute)">No ability</div>');
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'mini' + (on ? ' on' : has ? '' : ' buy');
-      if (on) b.textContent = 'Selected';
-      else if (has) b.textContent = 'Select';
-      else b.innerHTML = '<span class="coin sm"></span>' + k.cost;
-      b.addEventListener('click', ev => {
-        ev.stopPropagation();
-        if (on) return;
-        if (has) { heroIdx = i; store.set('hero', i); previewHero(i); $('shopMsg').textContent = k.name + ' the ' + k.title + ' is ready'; }
-        else if (wallet >= k.cost) {
-          wallet -= k.cost; heroOwned.push(i); heroIdx = i;
-          store.set('wallet', wallet); store.set('heroOwned', heroOwned); store.set('hero', i);
-          previewHero(i); sfx.win(); $('shopMsg').textContent = k.name + ' unlocked!';
-        } else { $('shopMsg').textContent = 'Need ' + (k.cost - wallet) + ' more coins'; sfx.hit(); }
-        renderShop();
-      });
-      c.appendChild(b);
-      if (ab && has) {
-        const u = document.createElement('button'); u.type = 'button';
-        if (lv >= 5) { u.className = 'mini on'; u.textContent = 'MAX'; }
-        else {
-          const uc = upCost(i);
-          u.className = 'mini buy'; u.innerHTML = '\u25B2 Upgrade <span class="coin sm"></span>' + bn(uc);
-          u.addEventListener('click', ev => {
-            ev.stopPropagation();
-            if (wallet < uc) { $('shopMsg').textContent = 'Need ' + bn(uc - wallet) + ' more coins'; sfx.hit(); return; }
-            wallet -= uc; heroUp[i] = lv + 1; store.set('wallet', wallet); store.set('heroUp', heroUp);
-            sfx.win(); $('shopMsg').textContent = k.name + ' upgraded to level ' + (lv + 1) + '!'; renderShop();
-          });
-        }
-        c.appendChild(u);
-      }
-      c.addEventListener('click', () => { previewHero(i); renderShop(); if (ab) startShow(ab); });
-      box.appendChild(c);
-    });
+    renderHeroPanel();
   } else {
     SKINS.forEach((k, i) => {
       const has = owned.indexOf(i) >= 0, on = equipped === i, sk = i === 0 ? hero.chars[heroPrev].out : k;
@@ -5124,19 +5144,114 @@ function renderShop() {
     });
   }
   box.scrollLeft = keep;
+  shopLayout(); renderShopShow();
+}
+const HERO_DESC = { Rio: 'A quick kid with a big backpack. Ready for any trail.', Tribal: 'Long hair, a feather band and light, fast feet.', Scout: 'Goggles on and eyes open. Keeps one extra life in reserve.', Commando: 'Tough and steady. Takes a hit behind a fire shield.', Ranger: 'Binoculars and a plan. Coming back costs less.', Monk: 'Calm and light. Jumps again in mid-air.' };
+function heroAct(i) {
+  const k = hero.chars[i], has = heroOwned.indexOf(i) >= 0, on = heroIdx === i;
+  if (on) return;
+  if (has) { heroIdx = i; store.set('hero', i); previewHero(i); $('shopMsg').textContent = k.name + ' the ' + k.title + ' is ready'; }
+  else if (wallet >= k.cost) {
+    wallet -= k.cost; heroOwned.push(i); heroIdx = i;
+    store.set('wallet', wallet); store.set('heroOwned', heroOwned); store.set('hero', i);
+    previewHero(i); sfx.win(); $('shopMsg').textContent = k.name + ' unlocked!';
+  } else { $('shopMsg').textContent = 'Need ' + bn(k.cost - wallet) + ' more coins'; sfx.hit(); }
+  renderShop();
+}
+function heroUpg(i) {
+  const k = hero.chars[i], lv = heroLv(i), uc = upCost(i);
+  if (lv >= 5 || heroOwned.indexOf(i) < 0) return;
+  if (wallet < uc) { $('shopMsg').textContent = 'Need ' + bn(uc - wallet) + ' more coins'; sfx.hit(); return; }
+  wallet -= uc; heroUp[i] = lv + 1; store.set('wallet', wallet); store.set('heroUp', heroUp);
+  sfx.win(); $('shopMsg').textContent = k.name + ' upgraded to level ' + (lv + 1) + '!'; renderShop();
+}
+function heroPick(j) { previewHero(j); renderShop(); const ab = ABIL[j]; if (ab) startShow(ab); }
+function renderHeroPanel() {
+  const box = $('heroPanel'), n = hero.chars.length, i = heroPrev, k = hero.chars[i];
+  if (!k) return;
+  const has = heroOwned.indexOf(i) >= 0, on = heroIdx === i, ab = ABIL[i] || '', lv = heroLv(i);
+  const badge = on ? ['Selected', 'on'] : has ? ['Unlocked', 'ok'] : ['Locked', 'lock'];
+  const upTile = !ab ? '<b>-</b>' : !has ? '<b>-</b>' : lv >= 5 ? '<b>MAX</b>' : '<button type="button" class="hpUpB" data-a="up">\u25B2 <span class="coin sm" style="margin:0 3px 0 0"></span>' + bn(upCost(i)) + '</button>';
+  const price = has ? (on ? 'In use' : 'Owned') : '<span class="coin sm" style="width:20px;height:20px;margin-right:7px"></span>' + bn(k.cost);
+  const btn = on ? '<button type="button" class="hpBtn sel" data-a="act">Selected</button>' : has ? '<button type="button" class="hpBtn use" data-a="act">Select</button>' : '<button type="button" class="hpBtn buy" data-a="act">Buy</button>';
+  const pk = hero.chars[(i + n - 1) % n].name, nk = hero.chars[(i + 1) % n].name;
+  let dots = '';
+  for (let j = 0; j < n; j++) dots += '<i class="' + (j === i ? 'on' : '') + '" data-a="chip" data-i="' + j + '"></i>';
+  box.innerHTML =
+    '<div class="hpPN"><button type="button" class="hpGo" data-a="prev">\u2190 ' + pk + '</button><button type="button" class="hpGo r" data-a="next">' + nk + ' \u2192</button></div>' +
+    '<div class="hpTop"><span>HERO ' + (i + 1) + ' OF ' + n + '</span><span class="hpBadge ' + badge[1] + '">' + badge[0] + '</span></div>' +
+    '<div class="hpName">' + k.name + '</div>' +
+    '<div class="hpSub">' + k.title + ' \u2022 ' + (ab ? ABN[ab][1] : 'No ability') + '</div>' +
+    '<div class="hpDesc">' + (HERO_DESC[k.name] || '') + '</div>' +
+    '<div class="hpStats"><div class="hpT"><small>ABILITY</small><b>' + (ab ? ABN[ab][0] + ' ' + ABN[ab][1] : 'None') + '</b></div>' +
+    '<div class="hpT"><small>LEVEL</small><b>' + (ab ? lv + ' / 5' : '-') + '</b><i class="bar"><u style="width:' + (ab ? lv * 20 : 0) + '%"></u></i></div>' +
+    '<div class="hpT"><small>UPGRADE</small>' + upTile + '</div></div>' +
+    '<div class="hpEff">' + (ab ? abTxt(ab, lv) : 'Just run. No special power.') + '</div>' +
+    '<div class="hpBuy"><div><small>SHOP PRICE</small><b>' + price + '</b></div>' + btn + '</div>' +
+    '<div class="hpNav"><button type="button" class="hpArrow" data-a="prev" aria-label="Previous hero">\u2039</button><div class="hpPg"><b>' + (i + 1) + ' / ' + n + '</b><div class="hpDots">' + dots + '</div></div><button type="button" class="hpArrow" data-a="next" aria-label="Next hero">\u203A</button></div>';
+}
+(function () {
+  const p = $('heroPanel'); let x0 = null;
+  p.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  p.addEventListener('touchend', e => {
+    if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    const n = hero.chars.length; if (Math.abs(dx) < 60) return;
+    heroPick(dx < 0 ? (heroPrev + 1) % n : (heroPrev + n - 1) % n);
+  }, { passive: true });
+})();
+$('heroPanel').addEventListener('click', ev => {
+  const t = ev.target.closest('[data-a]'); if (!t) return;
+  const a = t.dataset.a, n = hero.chars.length;
+  if (a === 'chip') heroPick(+t.dataset.i);
+  else if (a === 'prev') heroPick((heroPrev + n - 1) % n);
+  else if (a === 'next') heroPick((heroPrev + 1) % n);
+  else if (a === 'act') heroAct(heroPrev);
+  else if (a === 'up') heroUpg(heroPrev);
+});
+var shopFrame = null;   // where the free (hero) area of the shop screen is, used by the camera
+function shopLayout() {
+  const ov = $('ovShop'), p = ov && ov.querySelector('.panel'), st = $('shopShow');
+  if (!p || !st || ov.hidden) { shopFrame = null; return; }
+  const Hs = ov.clientHeight || window.innerHeight, panelTop = p.offsetTop;
+  if (camera.aspect < 1.1) st.style.height = Math.max(120, panelTop) + 'px'; else st.style.height = '';
+  shopFrame = { Hs: Hs, panelTop: panelTop };
+}
+window.addEventListener('resize', () => { if (!$('ovShop').hidden) { shopLayout(); setTimeout(shopLayout, 200); } });
+function renderShopShow() {
+  const L = $('ssL'), R = $('ssR'), N = $('ssName');
+  if (!L || !R || !N) return;
+  const sh = $('shopShow'); if (sh) sh.style.display = shopTab === 'heroes' ? 'none' : '';
+  if (shopTab === 'heroes') return;
+  if (false) {
+    const i = heroPrev, k = hero.chars[i];
+    if (!k) return;
+    const ab = ABIL[i] || '', lv = heroLv(i), has = heroOwned.indexOf(i) >= 0;
+    const price = heroIdx === i ? '<span class="pr">Selected</span>' : has ? '<span class="pr">Owned</span>' : '<span class="pr"><span class="coin sm"></span>' + bn(k.cost) + '</span>';
+    let left, right;
+    if (ab) {
+      left = '<b>' + ABN[ab][0] + ' ' + ABN[ab][1] + '</b><i>' + '\u25CF'.repeat(lv) + '\u25CB'.repeat(5 - lv) + '</i>';
+      right = abTxt(ab, lv) + (has && lv < 5 ? '<em>Upgrade: ' + bn(upCost(i)) + '</em>' : lv >= 5 ? '<em>MAX level</em>' : '');
+    } else { left = '<b>No ability</b>'; right = 'A free starter hero. Just run!'; }
+    L.innerHTML = left; R.innerHTML = right;
+    N.innerHTML = '<b>' + k.name + '</b><small>' + k.title + '</small>' + price + '<span class="ssA">' + (ab ? ABN[ab][0] + ' ' + ABN[ab][1] + ': ' + abTxt(ab, lv) : 'No ability') + '</span>';
+  } else {
+    const k = SKINS[previewI] || SKINS[0], has = owned.indexOf(previewI) >= 0;
+    L.innerHTML = ''; R.innerHTML = '';
+    N.innerHTML = '<b>' + k.name + '</b>' + (equipped === previewI ? '<span class="pr">Equipped</span>' : has ? '<span class="pr">Owned</span>' : '<span class="pr"><span class="coin sm"></span>' + bn(k.cost) + '</span>');
+  }
 }
 function openShop(tab) {
   if (state !== 'ready') return;
   shopTab = tab === 'skins' ? 'skins' : 'heroes';
   menuView = 'shop'; previewI = equipped; heroPrev = heroIdx;
   $('shopMsg').textContent = shopTab === 'heroes' ? 'Tap a hero to preview, buy with coins' : 'Tap an outfit to preview it on your hero';
-  $('ovStart').hidden = true; $('ovShop').hidden = false; renderShop();
+  $('ovStart').hidden = true; $('ovShop').hidden = false; renderShop(); setTimeout(shopLayout, 80); setTimeout(shopLayout, 700);
 }
 function closeShop() {
-  hero.setChar(heroIdx); applySkin(equipped); menuView = 'main';
+  heroPrev = heroIdx; hero.setChar(heroIdx); applySkin(equipped); menuView = 'main'; shopFrame = null;
   $('ovShop').hidden = true; $('ovStart').hidden = false; updateWallet();
 }
-function setTab(t) { shopTab = t; hero.setChar(heroIdx); applySkin(equipped); heroPrev = heroIdx; previewI = equipped; $('shopMsg').textContent = t === 'heroes' ? 'Tap a hero to preview, buy with coins' : 'Tap an outfit to preview it on your hero'; renderShop(); }
+function setTab(t) { shopTab = t; heroPrev = heroIdx; hero.setChar(heroIdx); applySkin(equipped); previewI = equipped; $('shopMsg').textContent = t === 'heroes' ? 'Tap a hero to preview, buy with coins' : 'Tap an outfit to preview it on your hero'; renderShop(); }
 $('tabHeroes').addEventListener('click', () => setTab('heroes'));
 $('tabSkins').addEventListener('click', () => setTab('skins'));
 $('btnShop').addEventListener('click', () => openShop('heroes'));
@@ -7213,6 +7328,18 @@ function updateCamera(dt) {
   const mAng = state === 'ready' ? Math.sin(clock * 0.45) * 0.9 : orb;
   menuPos.set(px + Math.sin(mAng) * mR, mY, -Math.cos(mAng) * mR);
   menuLook.set(px, mT, 0);
+  if (menuView === 'shop' && state === 'ready' && shopFrame) {   // shop: show the WHOLE hero in the free area above the panel
+    const f = 38, tanH = Math.tan(f * Math.PI / 360), land = camera.aspect >= 1.1;
+    const top = 0.05, bot = land ? 0.9 : Math.max(0.3, (shopFrame.panelTop - (shopTab === 'heroes' ? 16 : 84)) / shopFrame.Hs);
+    const r = Math.max(0.2, bot - top) * 0.96, Hh = 2.5, cy = 1.1;
+    const D = Hh / (r * 2 * tanH), n = 1 - (top + bot);   // (top+bot)/2 is the wanted screen centre
+    const ch = 1.6, sa = Math.sin(mAng), ca = Math.cos(mAng);   // camera stays above the ground and tilts down a little
+    const lookY = ch - D * Math.tan(Math.atan((ch - cy) / D) + Math.atan(n * tanH));
+    let ox = 0, oz = 0;
+    if (land) { const sh = 0.56 * D * tanH * camera.aspect; ox = -ca * sh; oz = -sa * sh; }
+    menuPos.set(px + sa * D + ox, ch, -ca * D + oz);
+    menuLook.set(px + ox, lookY, oz); mF = f;
+  }
   if (introCamOn) { introPose(state === 'intro' ? introT : INTRO_END); menuPos.copy(introCam.p); menuLook.copy(introCam.l); mF = introCam.f; }
 
   camera.position.lerpVectors(menuPos, gamePos, k);
