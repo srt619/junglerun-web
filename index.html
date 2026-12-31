@@ -328,7 +328,29 @@ canvas{display:block;width:100%;height:100%}
 #rfCount{font-weight:700;color:#ffe9a8;opacity:1;font-size:12px}
 #rfApply:disabled,#btnClaimSend:disabled{opacity:.5;filter:grayscale(.5)}
 #bkCode{font:700 22px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;text-align:center;color:#ffd23a;background:rgba(0,0,0,.35);border:2px dashed #b8821e;border-radius:12px;padding:12px 8px;user-select:all;-webkit-user-select:all}
+#ovBackup .idlbl{display:block;text-align:center;font-size:10px;letter-spacing:.16em;color:#8a6a3a;margin-top:2px}
 #bkCode.none{font-size:13px;letter-spacing:.04em;color:#d9b98a;font-weight:600}
+
+.chBtn{background:linear-gradient(180deg,#8ad0ff,#3d8fe0 52%,#2563b8);border-color:#10386e;color:#fff;box-shadow:0 4px 0 #10386e}
+.chBtn[hidden]{display:none}
+.chBtn{font-size:15px;letter-spacing:.03em;white-space:nowrap}
+#ovChMenu .panel h2,#ovChIn .panel h2{font-size:24px!important;line-height:1.1!important;letter-spacing:.04em!important}
+#ovChRes .panel h2{font-size:34px!important;line-height:1.1!important}
+#chSetup .go{margin-top:8px}#chShareBox .go{margin-bottom:6px}
+#ovChIn .stat b{font-size:22px}
+.chOpt{appearance:none;cursor:pointer;display:flex;flex-direction:column;gap:3px;width:100%;text-align:left;border-radius:14px;padding:11px 14px;margin-bottom:8px;background:rgba(30,15,5,.55);border:3px solid #20110a;color:#f3e3c2;font:600 12px/1.3 var(--font-ui,sans-serif)}
+.chOpt b{font:900 17px/1 var(--font-ui,sans-serif);color:#fff0cf;letter-spacing:.04em}
+.chOpt.on{border-color:#ffd23a;background:rgba(90,55,15,.75);box-shadow:0 0 0 2px rgba(255,210,58,.35)}
+.chLv{display:flex;align-items:center;gap:8px;margin:2px 0 10px}
+.chLv #chLvInfo{flex:1;text-align:center;border-radius:12px;padding:8px 6px;background:rgba(30,15,5,.55);border:2px solid #20110a;color:#f3e3c2;font:600 11px/1.3 var(--font-ui,sans-serif)}
+.chLv #chLvInfo b{display:block;font:900 18px/1.1 var(--font-ui,sans-serif);color:#fff0cf;letter-spacing:.04em}
+.chArr{appearance:none;cursor:pointer;width:44px;height:44px;border-radius:12px;font:900 16px/1 sans-serif;color:#fff0cf;background:linear-gradient(180deg,#8a5a2e,#5e3a18);border:2px solid #20110a;box-shadow:0 3px 0 #20110a}
+.chChips{display:flex;gap:8px;margin:2px 0 6px}
+.chChips button{appearance:none;cursor:pointer;flex:1;border-radius:12px;padding:10px 4px;font:800 14px/1 var(--font-ui,sans-serif);background:linear-gradient(180deg,#8a5a2e,#5e3a18);border:2px solid #20110a;color:#fff0cf;box-shadow:0 3px 0 #20110a}
+.chChips button.on{background:linear-gradient(180deg,#fff08a,#ffd21a 48%,#ffa800);color:#4a2400;border-color:#8a5200;box-shadow:0 3px 0 #8a5200}
+#chCode{font:700 30px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.2em;text-align:center;color:#ffd23a;background:rgba(0,0,0,.35);border:2px dashed #b8821e;border-radius:12px;padding:12px 8px;margin-bottom:6px}
+#ovChMenu .panel{max-height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.stats.two2{grid-template-columns:repeat(2,1fr)}
 #btnTrophy.pulse,#btnBoard.pulse{animation:helpPulse 1.6s ease-in-out infinite}
 .tgbtn{display:block;text-align:center;text-decoration:none;padding:9px 10px;border-radius:12px;border:2px solid #0d4a78;background:linear-gradient(180deg,#4fc3f7,#1e88e5);color:#fff;font:800 13px var(--font-ui);letter-spacing:.04em;text-shadow:0 1px 2px rgba(0,0,0,.5)}
 @media (max-height:760px){.panel .desc{display:none}}
@@ -640,40 +662,40 @@ body.toon #game{filter:saturate(1.28) contrast(1.08)}
 #shopShow .pr{display:inline-flex;align-items:center;gap:4px;margin-top:3px;font-size:15px;font-weight:800;color:#fff}
 #shopShow .ssA{display:none;font-size:11px;color:#ffe9b0}
 #ovShop .card .ab{display:none}
-#ovShop .panel.hp{width:min(94vw,400px);padding:10px 12px;gap:8px}
-.hpanel{display:flex;flex-direction:column;gap:7px;text-align:left;color:#f3e3c2}
-.hpTop{display:flex;justify-content:space-between;align-items:center;font-size:10px;letter-spacing:.16em;color:#e8cfa0;font-weight:700;text-shadow:0 1px 0 #2a1204}
+#ovShop .panel.hp{width:min(94vw,400px);padding:8px 12px 10px;gap:6px}
+#ovShop .panel.hp .phead h2{font-size:22px}
+#ovShop .panel.hp .tab{padding:6px 4px}
+.hpanel{display:flex;flex-direction:column;gap:6px;text-align:left;color:#f3e3c2}
+.hpHead{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .hpBadge{border-radius:99px;padding:3px 11px;font-size:10px;letter-spacing:.06em;border:2px solid #20110a;font-weight:800}
 .hpBadge.ok{background:#5aa83c;color:#10300a}
 .hpBadge.on{background:#7be05a;color:#0c2a06}
 .hpBadge.lock{background:#ffd23a;color:#4a2400}
-.hpName{font:900 30px/1 var(--font-ui,sans-serif);color:#fff0cf;text-shadow:0 3px 0 #3a1404}
-.hpSub{font-size:12px;color:#ffd23a;font-weight:700;text-shadow:0 1px 0 #2a1204}
-.hpDesc{font-size:12.5px;color:#f3e3c2;line-height:1.35;text-shadow:0 1px 0 #2a1204}
+.hpName{font:900 26px/1 var(--font-ui,sans-serif);color:#fff0cf;text-shadow:0 3px 0 #3a1404}
+.hpSubRow{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.hpSub{font-size:12px;color:#ffd23a;font-weight:700;text-shadow:0 1px 0 #2a1204;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hpStats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.hpT{background:rgba(30,15,5,.55);border:2px solid #20110a;border-radius:12px;padding:7px 8px;display:flex;flex-direction:column;gap:3px;min-width:0;justify-content:space-between}
-.hpT small{font-size:8.5px;letter-spacing:.12em;color:#d9b98a}
-.hpT b{font-size:12px;color:#fff0cf;line-height:1.15}
-.hpT .bar{display:block;height:6px;border-radius:9px;background:rgba(0,0,0,.45);overflow:hidden}
+.hpT{background:rgba(30,15,5,.55);border:2px solid #20110a;border-radius:11px;padding:5px 8px;display:flex;flex-direction:column;gap:2px;min-width:0;justify-content:space-between}
+.hpT small{font-size:8px;letter-spacing:.12em;color:#d9b98a}
+.hpT b{font-size:11.5px;color:#fff0cf;line-height:1.15}
+.hpT .bar{display:block;height:5px;border-radius:9px;background:rgba(0,0,0,.45);overflow:hidden}
 .hpT .bar u{display:block;height:100%;background:linear-gradient(90deg,#ffd23a,#ffa800);text-decoration:none}
-.hpUpB{appearance:none;cursor:pointer;border:2px solid #8a5200;border-radius:9px;background:linear-gradient(180deg,#fff08a,#ffd21a 48%,#ffa800);color:#4a2400;font:800 11px/1 var(--font-ui,sans-serif);padding:6px 4px}
-.hpEff{font-size:11.5px;color:#ffd878;min-height:15px;text-shadow:0 1px 0 #2a1204}
-.hpBuy{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
-.hpBuy small{font-size:9px;letter-spacing:.14em;color:#d9b98a;display:block}
-.hpBuy b{display:inline-flex;align-items:center;font-size:24px;font-weight:900;color:#fff0cf;line-height:1.1;text-shadow:0 2px 0 #3a1404}
-.hpBtn{appearance:none;cursor:pointer;border-radius:12px;padding:12px 18px;font:800 13px/1 var(--font-ui,sans-serif);border:3px solid;min-width:112px}
+.hpUpB{appearance:none;cursor:pointer;border:2px solid #8a5200;border-radius:9px;background:linear-gradient(180deg,#fff08a,#ffd21a 48%,#ffa800);color:#4a2400;font:800 11px/1 var(--font-ui,sans-serif);padding:5px 3px}
+.hpEff{font-size:11px;color:#ffd878;text-shadow:0 1px 0 #2a1204;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hpRow{display:flex;align-items:center;gap:6px}
+.hpPrice{flex:1;min-width:0}
+.hpPrice small{font-size:8.5px;letter-spacing:.14em;color:#d9b98a;display:block}
+.hpPrice b{display:inline-flex;align-items:center;font-size:19px;font-weight:900;color:#fff0cf;line-height:1.1;text-shadow:0 2px 0 #3a1404;white-space:nowrap}
+.hpBtn{appearance:none;cursor:pointer;border-radius:12px;padding:11px 12px;font:800 13px/1 var(--font-ui,sans-serif);border:3px solid;min-width:96px}
 .hpBtn.sel{background:linear-gradient(180deg,#8a5a2e,#5e3a18);color:#fff0cf;border-color:#20110a;box-shadow:0 3px 0 #20110a;text-shadow:0 1px 2px #000}
-.hpBtn.use{background:linear-gradient(180deg,#b6f08a,#5fc03a 52%,#3f9a24);color:#0c2a06;border-color:#1f5a14;box-shadow:0 4px 0 #1f5a14,0 8px 14px rgba(0,0,0,.35)}
-.hpBtn.buy{background:linear-gradient(180deg,#fff08a,#ffd21a 48%,#ffa800);color:#4a2400;border-color:#8a5200;box-shadow:0 4px 0 #8a5200,0 8px 14px rgba(0,0,0,.35)}
-.hpNav{display:flex;align-items:center;gap:6px}
-.hpArrow{appearance:none;cursor:pointer;flex:0 0 36px;height:36px;border-radius:11px;background:linear-gradient(180deg,#8a5a2e,#5e3a18);border:2px solid #20110a;color:#fff0cf;font-size:18px;line-height:1;box-shadow:0 3px 0 #20110a}
-.hpPN{display:flex;gap:8px}
-.hpGo{appearance:none;cursor:pointer;flex:1;min-width:0;border-radius:11px;padding:9px 8px;font:700 12px/1 var(--font-ui,sans-serif);background:rgba(30,15,5,.55);border:2px solid #20110a;color:#f3e3c2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
-.hpGo.r{text-align:right}
-.hpPg{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;color:#fff0cf;font-size:12px}
-.hpDots{display:flex;gap:6px}
-.hpDots i{width:7px;height:7px;border-radius:50%;background:rgba(255,240,207,.3)}
-.hpDots i.on{width:18px;border-radius:9px;background:#ffd23a}
+.hpBtn.use{background:linear-gradient(180deg,#b6f08a,#5fc03a 52%,#3f9a24);color:#0c2a06;border-color:#1f5a14;box-shadow:0 4px 0 #1f5a14}
+.hpBtn.buy{background:linear-gradient(180deg,#fff08a,#ffd21a 48%,#ffa800);color:#4a2400;border-color:#8a5200;box-shadow:0 4px 0 #8a5200}
+.hpArrow{appearance:none;cursor:pointer;flex:0 0 38px;height:42px;border-radius:11px;background:linear-gradient(180deg,#8a5a2e,#5e3a18);border:2px solid #20110a;color:#fff0cf;font-size:22px;line-height:1;box-shadow:0 3px 0 #20110a}
+.hpDots{display:flex;gap:5px;flex:none}
+.hpDots i{width:6px;height:6px;border-radius:50%;background:rgba(255,240,207,.3)}
+.hpDots i.on{width:15px;border-radius:9px;background:#ffd23a}
+#ovShop .panel.hp .note:empty{display:none}
+#ovShop .panel.hp .ghost{padding:9px 10px}
 @media (min-aspect-ratio:11/10){#shopShow{width:42%;right:auto;height:100%}#shopShow .ssL,#shopShow .ssR{display:none}#shopShow .ssA{display:block}#shopShow .ssName{bottom:12px}}
 #ovGallery{pointer-events:auto;touch-action:none}
 #ovGallery .panel{width:min(92vw,340px);padding:8px 10px 8px;gap:6px}
@@ -800,6 +822,7 @@ body.toon #game{filter:saturate(1.28) contrast(1.08)}
     </div>
     <div class="side r">
       <button class="sb" id="btnEarn" type="button" aria-label="Earn coins"><span class="gi">&#128176;</span><em>Earn Coins</em><i></i></button>
+      <button class="sb" id="btnChMenu" type="button" aria-label="Challenge a friend"><span class="gi">&#9876;&#65039;</span><em>Challenge</em><i></i></button>
       <button class="sb maps" id="btnBosses" type="button" aria-label="Boss gallery"><span class="gi"><svg viewBox="0 0 48 48" width="46" height="46" aria-hidden="true"><path d="M24 4C13 4 6 12 6 22c0 6 3 10 8 12v7h20v-7c5-2 8-6 8-12C42 12 35 4 24 4z" fill="#ffc61a" stroke="#2a1507" stroke-width="2.5" stroke-linejoin="round"/><circle cx="16.5" cy="22" r="5" fill="#2a1507"/><circle cx="31.5" cy="22" r="5" fill="#2a1507"/><path d="M24 27l-3 6h6z" fill="#2a1507"/><path d="M19 36v5M24 36v5M29 36v5" stroke="#2a1507" stroke-width="2.5" stroke-linecap="round"/></svg></span><em>Bosses</em></button>
     </div>
     <div class="panel">
@@ -853,6 +876,7 @@ body.toon #game{filter:saturate(1.28) contrast(1.08)}
       </div>
       <button class="go" id="btnDouble" type="button" hidden>Watch an ad: +<span id="dblN">0</span> coins</button>
       <button class="go" id="btnNext" type="button">Next level</button>
+      <button class="go chBtn" id="btnChDone" type="button" hidden>&#9876;&#65039; Challenge a friend</button>
       <div class="two">
         <button class="ghost" id="btnReplay" type="button">Play again</button>
         <button class="ghost" id="btnDoneMenu" type="button">Level menu</button>
@@ -875,7 +899,62 @@ body.toon #game{filter:saturate(1.28) contrast(1.08)}
       <button class="go" id="btnRevive" type="button" hidden>Keep going FREE: watch an ad</button>
       <button class="go" id="btnReviveCoin" type="button" hidden>Use coins: keep going!</button>
       <button class="go" id="btnAgain" type="button">Run again</button>
+      <button class="go chBtn" id="btnChOver" type="button" hidden>&#9876;&#65039; Challenge a friend</button>
       <button class="ghost" id="btnOverMenu" type="button">Level menu</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="ovChMenu" hidden>
+    <div class="panel">
+      <h2 class="calm" id="chMenuT">Challenge a friend</h2>
+      <p class="best" id="chRunInfo"></p>
+      <div class="chLv" id="chLvSel" hidden><button type="button" class="chArr" id="chLvPrev" aria-label="Previous level">&#9664;</button><div id="chLvInfo"></div><button type="button" class="chArr" id="chLvNext" aria-label="Next level">&#9654;</button></div>
+      <div id="chSetup">
+        <button class="chOpt on" id="chOptFree" type="button"><b>FREE</b><span>Watch one short ad to play. No coins, just bragging rights.</span></button>
+        <button class="chOpt" id="chOptCoin" type="button"><b>500 COINS</b><span>Each player puts in 500 coins. The winner takes 1000.</span></button>
+        <div id="chStakes" hidden>
+          <p class="lbrules">You have <b id="chBal">0</b> coins. A tie gives both coins back. If nobody accepts in 48 hours you get your coins back. Game coins only, they never turn into cash.</p>
+        </div>
+        <p class="lbrules">Your friend runs the same level with the same obstacles. The higher score wins. One try each.</p>
+        <button class="go" id="chCreate" type="button">Create challenge</button>
+      </div>
+      <div id="chShareBox" hidden>
+        <div id="chCode">------</div>
+        <p class="lbrules" id="chShareTxt"></p>
+        <button class="go" id="chShare" type="button">Share link</button>
+        <button class="ghost" id="chCopy" type="button">Copy link</button>
+      </div>
+      <p class="lbrules" id="chMsg" style="color:#ffb3a0"></p>
+      <button class="go" id="chRetry" type="button" hidden>Try again</button>
+      <button class="ghost" id="chCancel" type="button">Back</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="ovChIn" hidden>
+    <div class="panel">
+      <h2 class="calm">You've been challenged!</h2>
+      <p class="best" id="chInWho"></p>
+      <div class="stats">
+        <div class="stat"><b id="chInScore">0</b><span>Score to beat</span></div>
+        <div class="stat"><b id="chInLv">1</b><span>Level</span></div>
+        <div class="stat"><b id="chInStake">Free</b><span>Stake</span></div>
+      </div>
+      <p class="lbrules" id="chInRules">Same level, same obstacles. One try. The higher score wins.</p>
+      <p class="lbrules" id="chInMsg" style="color:#ffb3a0"></p>
+      <button class="go" id="chAccept" type="button">Accept &amp; run</button>
+      <button class="ghost" id="chDecline" type="button">Not now</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="ovChRes" hidden>
+    <div class="panel">
+      <h2 id="chResT">Result</h2>
+      <div class="stats two2">
+        <div class="stat"><b id="chResA">0</b><span id="chResAn">You</span></div>
+        <div class="stat"><b id="chResB">0</b><span id="chResBn">Friend</span></div>
+      </div>
+      <p class="best" id="chResTxt"></p>
+      <button class="go" id="chResOk" type="button">OK</button>
     </div>
   </div>
 
@@ -963,7 +1042,7 @@ body.toon #game{filter:saturate(1.28) contrast(1.08)}
 
   <div class="overlay" id="ovBackup" hidden>
     <div class="panel pfp">
-      <h2 class="calm">Profile</h2>
+      <h2 class="calm" id="pfHead">Profile</h2>
       <button class="pfx" id="bkBack" type="button" aria-label="Close">&#10005;</button>
       <div class="pfwrap">
         <div class="pfside">
@@ -983,6 +1062,12 @@ body.toon #game{filter:saturate(1.28) contrast(1.08)}
           <div class="pfpane" id="pfPaName" hidden>
       <label class="name"><span>Your name</span><input id="pfName" maxlength="14" autocomplete="off" spellcheck="false" placeholder="Player"></label>
             <p class="lbrules">Your name shows on the leaderboard. Use 2 to 14 letters.</p>
+            <small class="idlbl">YOUR PLAYER ID</small>
+            <div id="bkCode" class="none">Creating your ID...</div>
+            <p class="lbrules">Keep this ID secret. It restores your progress on a new phone (Restore tab).</p>
+            <p class="lbrules" id="bkStat"></p>
+            <button class="go" id="bkNow" type="button">Save now</button>
+            <p class="lbrules" id="bkSaveMsg" style="color:#ffb3a0"></p>
           </div>
           <div class="pfpane" id="pfPaRef" hidden>
         <p class="lbrules"><b>Invite friends:</b> share your code. A friend types it once in Profile, sets a name and finishes a run, then he counts as invited. There is no limit: invite as many friends as you like. Season top-5 winners need at least <span id="rfNeed">2</span> invited friends to claim a prize.</p>
@@ -994,10 +1079,7 @@ body.toon #game{filter:saturate(1.28) contrast(1.08)}
         <p class="lbrules" id="rfMsg" style="color:#ffb3a0"></p>
       </div>
           <div class="pfpane" id="pfPaSave" hidden>
-      <p class="lbrules" style="margin-top:2px"><b>Save &amp; Restore:</b> your progress is saved online with this code. If you reinstall the game or change phone, enter the code to get everything back. Keep it secret and write it down.</p>
-      <div id="bkCode" class="none">Creating your code...</div>
-      <p class="lbrules" id="bkStat"></p>
-      <button class="go" id="bkNow" type="button">Save now</button>
+      <p class="lbrules" style="margin-top:2px"><b>Save &amp; Restore:</b> enter your Player ID here to get your progress back after you reinstall the game or change phone. Your ID and the Save button are in the Name tab.</p>
       <label class="name"><span>Restore code</span><input id="bkIn" maxlength="14" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="JR-XXXX-XXXX"></label>
       <button class="go" id="bkRestore" type="button">Restore progress</button>
       <p class="lbrules" id="bkMsg" style="color:#ffb3a0"></p>
@@ -1040,6 +1122,8 @@ body.toon #game{filter:saturate(1.28) contrast(1.08)}
     function show(id) {
       Array.prototype.forEach.call(tabs, function (t) { t.classList.toggle('on', t.getAttribute('data-pane') === id); });
       ['pfPaStats', 'pfPaName', 'pfPaRef', 'pfPaSave'].forEach(function (p) { document.getElementById(p).hidden = p !== id; });
+      var H = { pfPaStats: 'Profile', pfPaName: 'Name', pfPaRef: 'Refer', pfPaSave: 'Restore' };
+      document.getElementById('pfHead').textContent = H[id] || 'Profile';
     }
     Array.prototype.forEach.call(tabs, function (t) { t.addEventListener('click', function () { show(t.getAttribute('data-pane')); }); });
     document.getElementById('pfEdit').addEventListener('click', function () { show('pfPaName'); try { document.getElementById('pfName').focus(); } catch (e) {} });
@@ -1120,6 +1204,11 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const lerp = (a, b, t) => a + (b - a) * t;
 const ease = t => t * t * (3 - 2 * t);
 const rnd = (a, b) => a + Math.random() * (b - a);
+// seeded random numbers: every run has a seed, so a friend can run exactly the same obstacles (gR = obstacles, bR = birds)
+function mkRng(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+let runSeed = 0, gR = Math.random, bR = Math.random;
+function seedRun(seed) { runSeed = seed >>> 0; gR = mkRng(runSeed); bR = mkRng(runSeed ^ 0x5bd1e995); }
+let chRun = null, lastRun = null, chSkipOver = false, chResOpen = false;   // chRun = the friend challenge being played right now
 
 let best = 0;
 try { best = +localStorage.getItem('dhankhet3d-best') || 0; } catch (e) {}
@@ -1865,6 +1954,8 @@ const hero = (() => {
   { // long hair down the back and over the shoulders
     const g = grp('longhair');
     addMesh(g, new THREE.SphereGeometry(0.3, 20, 14), hairM, 0, -0.33, 0.17, false).scale.set(1.03, 1.9, 0.55);
+    // covers the back of the head and the nape, so the skin never shows through when the long hair swings (centred on the head, so swinging does not move it)
+    addMesh(g, new THREE.SphereGeometry(0.314, 28, 16, 0, Math.PI, Math.PI * 0.26, Math.PI * 0.6), hairM, 0, -0.01, 0.0, false).scale.set(1, 0.97, 1);
     for (const s of [-1, 1]) {
       const lock = addMesh(g, new THREE.CylinderGeometry(0.055, 0.035, 0.42, 10), hairM, s * 0.27, -0.27, -0.02, false);
       lock.rotation.z = s * 0.05;
@@ -3373,28 +3464,29 @@ let skelStage = 0, skelPend = false;
 // wolf at 20% and 80%, skeleton at 30% and 70% of every level
 const EVENTS = [{ p: 0.2, k: 'wolf' }, { p: 0.3, k: 'skel' }, { p: 0.7, k: 'skel' }, { p: 0.8, k: 'wolf' }];
 function spawnEvent(kind) {
-  const l = Math.floor(Math.random() * 3), z = cfg.boss ? -39 : -118;
+  const l = Math.floor(gR() * 3), z = cfg.boss ? -39 : -118;
   const o = addObs(kind, l, z); o.vz = kind === 'wolf' ? 8 : 3;
-  for (let k = 0; k < 3; k++) if (k !== l && Math.random() < 0.7) coinLine(k, z, 5, 0.8);
+  for (let k = 0; k < 3; k++) if (k !== l && gR() < 0.7) coinLine(k, z, 5, 0.8);
   if (kind === 'wolf') sfx.howl(); else sfx.rattle();
 }
 function spawnPattern() {
   const z = cfg.boss ? -39 : -118;
-  if (cfg.wall > 0 && dist > 40 && Math.random() < cfg.wall) {
+  if (cfg.wall > 0 && dist > 40 && gR() < cfg.wall) {
     for (let l = 0; l < 3; l++) addObs('bar', l, z);
     coinLine(1, z, 5, 0.6);
     return;
   }
-  const order = [0, 1, 2].sort(() => Math.random() - 0.5);
+  const order = [0, 1, 2];
+  for (let i = 2; i > 0; i--) { const j = Math.floor(gR() * (i + 1)), t = order[i]; order[i] = order[j]; order[j] = t; }   // same shuffle on every phone
   const free = order[0];
-  const nBlock = Math.random() < cfg.two ? 2 : 1;
+  const nBlock = gR() < cfg.two ? 2 : 1;
     const placed = [];
   for (let i = 1; i <= nBlock; i++) {
     const k = pickKind();
     addObs(k, order[i], z);
     placed.push([k, order[i]]);
   }
-  if (Math.random() < 0.55) coinLine(free, z, 6, 0.8);
+  if (gR() < 0.55) coinLine(free, z, 6, 0.8);
   else {
     const st = placed.find(p => p[0] === 'stump');
     if (st) coinArc(st[1], z); else coinLine(free, z, 6, 0.8);
@@ -4055,7 +4147,7 @@ function levelCfgBase(n) {
 }
 function pickKind() {
   const w = cfg.w;
-  let r = Math.random() * (w.stump + w.tall + w.bar);
+  let r = gR() * (w.stump + w.tall + w.bar);
   if ((r -= w.stump) < 0) return 'stump';
   if ((r -= w.tall) < 0) return 'tall';
   return 'bar';
@@ -4179,19 +4271,25 @@ function levelDone() {
   const seen = coinCount + missed;
   const ratio = seen ? coinCount / seen : 1;
   const stars = ratio >= 0.8 ? 3 : ratio >= 0.5 ? 2 : 1;
-  progress.stars[cfg.n] = Math.max(progress.stars[cfg.n] || 0, stars);
-  progress.unlocked = Math.max(progress.unlocked, cfg.n + 1);
-  saveProgress();
+  const chDone = chRun; chRun = null;   // a friend challenge: no stars, no unlocks, no leaderboard
+  if (!chDone) {
+    progress.stars[cfg.n] = Math.max(progress.stars[cfg.n] || 0, stars);
+    progress.unlocked = Math.max(progress.unlocked, cfg.n + 1);
+    saveProgress();
+  }
   adRuns++; if (cfg.boss) adRuns = Math.max(adRuns, AD_EVERY);   // every 2nd completed level, and always after a boss level
   let bonus = 0;
   if (cfg.boss) { bonus = 150 + 50 * cfg.bossI; wallet += bonus; store.set('wallet', wallet); updateWallet(); }
-  const isBest = recordBest();
-  addBoard();
+  const isBest = chDone ? false : recordBest();
+  if (!chDone) addBoard();
+  chRecord(score(), chDone);
   sfx.win(); celebrate();
   if (cfg.boss) { titanFx.fallT = 2.4; titanFx.fellHit = false; bossRoar(); }
   puff(px, 1.2, 0, 16, '#ffd54a', 0.9, 3.2);
   canRestart = false;
   setTimeout(() => {
+    if (chDone) return;   // the friend-challenge result screen is shown instead
+    $('btnChDone').hidden = !(lastRun && lastRun.ok);
     $('doneTitle').textContent = cfg.boss ? 'Boss defeated! +' + bonus + ' coins' : 'Level ' + bn(cfg.n) + ' complete!';
     $('doneStars').textContent = starText(stars);
     $('dScore').textContent = bn(score());
@@ -4400,6 +4498,7 @@ function endIntro() {
 let reviveUsed = false;
 function startGame(lv) {
   fxStop();
+  seedRun(chRun && chRun.seed != null ? chRun.seed : (Math.random() * 4294967296) >>> 0);
   reviveUsed = false; reviveCoinN = 0;
   lbRunStart = performance.now();
   lbOffRun = !navigator.onLine; lbRunPts = -1;
@@ -4477,9 +4576,11 @@ function die(why) {
   sfx.die(); sfx.scare(); flashRed();
   puff(px, 0.9, -0.2, 14, '#ffcf7a', 0.9, 3);
   const s = score();
-  const isBest = s > best;
+  const chDone = chRun; chRun = null;   // a friend challenge ends here: it does not touch the leaderboard
+  const isBest = chDone ? false : s > best;
   if (isBest) { best = s; try { localStorage.setItem('dhankhet3d-best', String(best)); } catch (e) {} }
-  lastRank = addBoard();
+  lastRank = chDone ? 0 : addBoard();
+  chRecord(s, chDone, true);
   canRestart = false;
   if (cfg.boss) titanFx.roarT = 1.6;
   setTimeout(() => showOver(isBest), cfg.boss ? 2300 : 3000);
@@ -4505,7 +4606,9 @@ function revive(kind) {
   try { showToast('<small>Go go go!</small><b>Keep running</b>'); } catch (e) {}
 }
 function showOver(isBest) {
+  if (chSkipOver) { chSkipOver = false; return; }
   setTimeout(reviveOffer, 0);
+  $('btnChOver').hidden = !(lastRun && lastRun.ok);
   $('sScore').textContent = bn(score());
   $('sDist').textContent = bn(Math.floor(dist));
   $('sCoins').textContent = bn(coinCount + magCoins);
@@ -4740,7 +4843,7 @@ function makeEgg() {
 function resetBird() {
   if (bird) { bird.g.visible = false; bird.state = 'off'; }
   for (const e of eggs) scene.remove(e.mesh);
-  eggs = []; magnetT = 0; birdIn = 10 + Math.random() * 8; birdsLeft = 2;   // 2 birds per level
+  eggs = []; magnetT = 0; birdIn = 10 + bR() * 8; birdsLeft = 2;   // 2 birds per level
   if (magAura) magAura.visible = false;
   for (const o of magRing) o.visible = false;
 }
@@ -4773,7 +4876,7 @@ function updateBird(dt, dz) {
     if (magnetT <= 0) { magAura.visible = false; for (const o of magRing) o.visible = false; showToast('<small>Magnet ended</small>'); }
   }
   // schedule a bird
-  if (B.state === 'off' && !cfg.boss && birdsLeft > 0) { if (dist >= cfg.goal * (birdsLeft === 2 ? 0.3 : 0.7)) { birdsLeft--; B.state = 'fly'; B.z = 14; B.x = LANES[(Math.random() * 3) | 0]; B.dropped = false; B.dropZ = -rnd(30, 44); B.g.visible = true; B.p = Math.random() * 6; beep(380, 150, 0.5, 'sawtooth', 0.07); noise(0.3, 0.07, 2600, 700, 1); } }
+  if (B.state === 'off' && !cfg.boss && birdsLeft > 0) { if (dist >= cfg.goal * (birdsLeft === 2 ? 0.3 : 0.7)) { birdsLeft--; B.state = 'fly'; B.z = 14; B.x = LANES[(bR() * 3) | 0]; B.dropped = false; B.dropZ = -(30 + bR() * 14); B.g.visible = true; B.p = bR() * 6; beep(380, 150, 0.5, 'sawtooth', 0.07); noise(0.3, 0.07, 2600, 700, 1); } }
   if (B.state === 'fly') {
     B.z += B.vz * dt;
     const flap = Math.sin(clock * 16 + B.p);
@@ -4787,7 +4890,7 @@ function updateBird(dt, dz) {
       eggs.push({ mesh, x: ex, y: B.y - 0.5, z: B.z, vy: 0, landed: false });
       beep(900, 300, 0.25, 'sine', 0.05); showToast('<small>Poison bird</small><b>Catch the egg!</b>');
     }
-    if (B.z < -85) { B.state = 'off'; B.g.visible = false; birdIn = 18 + Math.random() * 14; }
+    if (B.z < -85) { B.state = 'off'; B.g.visible = false; birdIn = 18 + bR() * 14; }
   }
   // eggs
   for (let i = eggs.length - 1; i >= 0; i--) {
@@ -5174,21 +5277,16 @@ function renderHeroPanel() {
   const upTile = !ab ? '<b>-</b>' : !has ? '<b>-</b>' : lv >= 5 ? '<b>MAX</b>' : '<button type="button" class="hpUpB" data-a="up">\u25B2 <span class="coin sm" style="margin:0 3px 0 0"></span>' + bn(upCost(i)) + '</button>';
   const price = has ? (on ? 'In use' : 'Owned') : '<span class="coin sm" style="width:20px;height:20px;margin-right:7px"></span>' + bn(k.cost);
   const btn = on ? '<button type="button" class="hpBtn sel" data-a="act">Selected</button>' : has ? '<button type="button" class="hpBtn use" data-a="act">Select</button>' : '<button type="button" class="hpBtn buy" data-a="act">Buy</button>';
-  const pk = hero.chars[(i + n - 1) % n].name, nk = hero.chars[(i + 1) % n].name;
   let dots = '';
   for (let j = 0; j < n; j++) dots += '<i class="' + (j === i ? 'on' : '') + '" data-a="chip" data-i="' + j + '"></i>';
   box.innerHTML =
-    '<div class="hpPN"><button type="button" class="hpGo" data-a="prev">\u2190 ' + pk + '</button><button type="button" class="hpGo r" data-a="next">' + nk + ' \u2192</button></div>' +
-    '<div class="hpTop"><span>HERO ' + (i + 1) + ' OF ' + n + '</span><span class="hpBadge ' + badge[1] + '">' + badge[0] + '</span></div>' +
-    '<div class="hpName">' + k.name + '</div>' +
-    '<div class="hpSub">' + k.title + ' \u2022 ' + (ab ? ABN[ab][1] : 'No ability') + '</div>' +
-    '<div class="hpDesc">' + (HERO_DESC[k.name] || '') + '</div>' +
+    '<div class="hpHead"><div class="hpName">' + k.name + '</div><span class="hpBadge ' + badge[1] + '">' + badge[0] + '</span></div>' +
+    '<div class="hpSubRow"><div class="hpSub">' + k.title + ' \u2022 ' + (ab ? ABN[ab][1] : 'No ability') + '</div><div class="hpDots">' + dots + '</div></div>' +
     '<div class="hpStats"><div class="hpT"><small>ABILITY</small><b>' + (ab ? ABN[ab][0] + ' ' + ABN[ab][1] : 'None') + '</b></div>' +
     '<div class="hpT"><small>LEVEL</small><b>' + (ab ? lv + ' / 5' : '-') + '</b><i class="bar"><u style="width:' + (ab ? lv * 20 : 0) + '%"></u></i></div>' +
     '<div class="hpT"><small>UPGRADE</small>' + upTile + '</div></div>' +
     '<div class="hpEff">' + (ab ? abTxt(ab, lv) : 'Just run. No special power.') + '</div>' +
-    '<div class="hpBuy"><div><small>SHOP PRICE</small><b>' + price + '</b></div>' + btn + '</div>' +
-    '<div class="hpNav"><button type="button" class="hpArrow" data-a="prev" aria-label="Previous hero">\u2039</button><div class="hpPg"><b>' + (i + 1) + ' / ' + n + '</b><div class="hpDots">' + dots + '</div></div><button type="button" class="hpArrow" data-a="next" aria-label="Next hero">\u203A</button></div>';
+    '<div class="hpRow"><button type="button" class="hpArrow" data-a="prev" aria-label="Previous hero">\u2039</button><div class="hpPrice"><small>PRICE</small><b>' + price + '</b></div>' + btn + '<button type="button" class="hpArrow" data-a="next" aria-label="Next hero">\u203A</button></div>';
 }
 (function () {
   const p = $('heroPanel'); let x0 = null;
@@ -5244,14 +5342,14 @@ function openShop(tab) {
   if (state !== 'ready') return;
   shopTab = tab === 'skins' ? 'skins' : 'heroes';
   menuView = 'shop'; previewI = equipped; heroPrev = heroIdx;
-  $('shopMsg').textContent = shopTab === 'heroes' ? 'Tap a hero to preview, buy with coins' : 'Tap an outfit to preview it on your hero';
+  $('shopMsg').textContent = shopTab === 'heroes' ? '' : 'Tap an outfit to preview it on your hero';
   $('ovStart').hidden = true; $('ovShop').hidden = false; renderShop(); setTimeout(shopLayout, 80); setTimeout(shopLayout, 700);
 }
 function closeShop() {
   heroPrev = heroIdx; hero.setChar(heroIdx); applySkin(equipped); menuView = 'main'; shopFrame = null;
   $('ovShop').hidden = true; $('ovStart').hidden = false; updateWallet();
 }
-function setTab(t) { shopTab = t; heroPrev = heroIdx; hero.setChar(heroIdx); applySkin(equipped); previewI = equipped; $('shopMsg').textContent = t === 'heroes' ? 'Tap a hero to preview, buy with coins' : 'Tap an outfit to preview it on your hero'; renderShop(); }
+function setTab(t) { shopTab = t; heroPrev = heroIdx; hero.setChar(heroIdx); applySkin(equipped); previewI = equipped; $('shopMsg').textContent = t === 'heroes' ? '' : 'Tap an outfit to preview it on your hero'; renderShop(); }
 $('tabHeroes').addEventListener('click', () => setTab('heroes'));
 $('tabSkins').addEventListener('click', () => setTab('skins'));
 $('btnShop').addEventListener('click', () => openShop('heroes'));
@@ -5516,12 +5614,12 @@ const bkPulse = () => $('btnProfile').classList.toggle('ready', (!!store.get('bk
 function bkShow() {
   const code = store.get('bkcode', ''), at = store.get('bkat', 0), el = $('bkCode');
   el.className = code && at ? '' : 'none';
-  el.textContent = code && at ? code : 'No code yet. Tap Save now.';
+  el.textContent = code && at ? code : 'No ID yet. Open Restore and tap Save now.';
   $('bkStat').textContent = at ? 'Last saved: ' + new Date(at).toLocaleString() : '';
 }
 function openBackup() {
   if (state !== 'ready') return;
-  $('setpop').hidden = true; $('pfName').value = pname === 'Player' ? '' : pname; menuView = 'backup'; $('bkMsg').textContent = ''; $('bkIn').value = '';
+  $('setpop').hidden = true; $('pfName').value = pname === 'Player' ? '' : pname; menuView = 'backup'; $('bkMsg').textContent = ''; $('bkSaveMsg').textContent = ''; $('bkIn').value = '';
   $('ovStart').hidden = true; $('ovBackup').hidden = false; bkShow();
   $('rfMsg').textContent = ''; $('rfIn').value = ''; rfShow(); rfLoad();
   pfRefresh(); lbFetch().then(pfRefresh).catch(() => {});
@@ -5617,8 +5715,8 @@ newsDot();
 $('pfName').addEventListener('input', e => { pname = e.target.value.trim().slice(0, 14) || 'Player'; store.set('name', pname); pfRefresh(); });
 $('pfName').addEventListener('change', () => { try { lbFlush(); } catch (e) {} });
 $('bkNow').addEventListener('click', () => {
-  const m = $('bkMsg'); m.style.color = '#ffe9a8'; m.textContent = 'Saving...';
-  bkSave().then(() => { m.textContent = 'Saved! Write your code down.'; bkShow(); }).catch(() => { m.style.color = '#ffb3a0'; m.textContent = 'Could not save. Check your internet and try again.'; });
+  const m = $('bkSaveMsg'); m.style.color = '#ffe9a8'; m.textContent = 'Saving...';
+  bkSave().then(() => { m.textContent = 'Saved! Write your ID down.'; bkShow(); }).catch(() => { m.style.color = '#ffb3a0'; m.textContent = 'Could not save. Check your internet and try again.'; });
 });
 let bkArm = false;
 $('bkRestore').addEventListener('click', () => {
@@ -7198,7 +7296,7 @@ function update(dt) {
     if (!skelPend && skelStage < EVENTS.length && skP >= EVENTS[skelStage].p) { skelPend = EVENTS[skelStage].k; skelStage++; spawnIn = Math.max(spawnIn, 16); }
     if (spawnIn <= 0) {
       if (skelPend) { const k = skelPend; skelPend = false; spawnEvent(k); } else spawnPattern();
-      spawnIn = (16 + speed * 0.55 + Math.random() * 8) * cfg.gap * (cfg.boss ? 1.5 : 1);
+      spawnIn = (16 + speed * 0.55 + gR() * 8) * cfg.gap * (cfg.boss ? 1.5 : 1);
     }
   }
   if (state === 'intro') tickIntro(dt);
@@ -7487,8 +7585,8 @@ addEventListener('keydown', e => {
     if (isJump) jump(); else if (isLeft) move(-1); else if (isRight) move(1); else if (isDown) slide();
   } else if (state === 'ready') { if (isLeft) changeLevel(-1); else if (isRight) changeLevel(1); else startGame(); }
   else if (state === 'paused') resume();
-  else if (state === 'over' && canRestart) startGame();
-  else if (state === 'done' && canRestart) startGame(cfg.n + 1);
+  else if (state === 'over' && canRestart && !chResOpen) startGame();
+  else if (state === 'done' && canRestart && !chResOpen) startGame(cfg.n + 1);
 });
 document.addEventListener('visibilitychange', () => { if (document.hidden) { walletFlush(); pause(); try { cloudAuto(); } catch (e) {} } });
 
@@ -7545,7 +7643,7 @@ function adLoad() {
       if (!rwShowing && !$('ovOver').hidden) reviveOffer();
     });
     P.addListener('onRewardedVideoAdFailedToLoad', () => { rwReady = false; rwFails++; setTimeout(rwLoad, retryMs(rwFails)); });
-    P.addListener('onRewardedVideoAdReward', () => { if (rwMode === 'revive' || rwMode === 'daily' || rwMode === 'boost' || rwMode === 'earn') rwGot = true; else rwGrant(); });
+    P.addListener('onRewardedVideoAdReward', () => { if (rwMode === 'revive' || rwMode === 'daily' || rwMode === 'boost' || rwMode === 'earn' || rwMode === 'chad') rwGot = true; else rwGrant(); });
     P.addListener('onRewardedVideoAdDismissed', () => rwEnd());
     P.addListener('onRewardedVideoAdFailedToShow', () => { if (rwMode === 'daily') rwGot = true; rwEnd(); });
     adPlugin = P; adLoad(); rwLoad();
@@ -7579,6 +7677,7 @@ function rwEnd() {
   else if (mode === 'boost') { if (got) { boostOn[rwBoostKey] = true; boostFree[rwBoostKey] = true; } renderBoost(); }
   else if (mode === 'daily') { if (got) doDailyClaim(); }
   else if (mode === 'revive') { if (got) { revive(); } else reviveOffer(); }
+  else if (mode === 'chad') { const f = chAdCb; chAdCb = null; if (f) f(got); }
   else if (rwPaid) $('btnDouble').hidden = true; else $('btnDouble').hidden = !(rwReady && rwN > 0);
   setTimeout(rwLoad, 500);
 }
@@ -7612,6 +7711,256 @@ $('btnDouble').addEventListener('click', () => {
   adPlugin.showRewardVideoAd().catch(rwEnd);
   setTimeout(rwEnd, 120000);
 });
+
+/* ---------- friend challenges: same level and same obstacles (seed). Free, or both players put the same coins in ---------- */
+const CH_LINK = 'https://t.me/JungleRun_Official_Bot/play?startapp=ch_';
+const CH_STAKE = 500;
+let chAdCb = null, chPre = false, chPickLv = 1, chPendMake = null;
+let chMode = 'free', chStake = CH_STAKE, chFrom = '', chMade = null, chBusy = false, chIn = null, chQueue = [], chIncSeen = '';
+const chFields = r => ({ score: r.score, level: r.lv, coins: r.coins, dist: r.dist, time: r.time, ct: r.ct, prog: r.prog });
+function chRecord(s, done, isOver) {
+  const ct = coinCount + missed;
+  lastRun = { lv: cfg.n, seed: runSeed, score: s, coins: coinCount, dist: Math.floor(dist), time: Math.round((performance.now() - lbRunStart) / 1000), ct: ct, prog: Math.round(clamp(dist / cfg.goal, 0, 1) * 10000) / 10000,
+    ok: !done && !cfg.boss && !reviveUsed && reviveCoinN === 0 && s > 0 };
+  if (done) { if (isOver) chSkipOver = true; chFinish(done, lastRun); }
+}
+const chCredit = n => { if (n) { wallet = Math.max(0, wallet + n); store.set('wallet', wallet); updateWallet(); } };
+function chShowRes(title, a, an, b, bnm, txt) {
+  $('ovOver').hidden = true; $('ovDone').hidden = true; $('ovChMenu').hidden = true; $('ovChIn').hidden = true;
+  $('chResT').textContent = title; $('chResA').textContent = a; $('chResAn').textContent = an;
+  $('chResB').textContent = b; $('chResBn').textContent = bnm; $('chResTxt').textContent = txt;
+  chResOpen = true; $('ovChRes').hidden = false;
+}
+// the player who accepted has finished the run: send the score, then show who won
+function chFinish(job, run) {
+  if (job.make) { chMakeAfter(job, run); return; }
+  store.set('chPend', { code: job.code, run: run, cName: job.cName, cScore: job.cScore, stake: job.stake });
+  const wait = new Promise(r => setTimeout(r, 2600));
+  const post = chSubmitPend();
+  Promise.all([post, wait]).then(v => {
+    const r = v[0];
+    if (!r || !r.ok) { chShowRes('Score not sent', bn(run.score), 'You', bn(job.cScore), job.cName, 'We could not send your score. Open the game again with a good connection and it will be sent.'); return; }
+    chSync(true).then(() => {
+      const S = r.stake | 0, win = r.result === 'a', tie = r.result === 'tie';
+      let t = win ? 'You beat ' + r.cName + '!' : tie ? 'Same score as ' + r.cName + '.' : r.cName + ' scored higher.';
+      if (S) t += win ? ' You won ' + bn(2 * S) + ' coins!' : tie ? ' Your ' + bn(S) + ' coins are back.' : ' You lost ' + bn(S) + ' coins.';
+      chShowRes(win ? 'YOU WIN!' : tie ? 'TIE!' : 'YOU LOST', bn(r.aScore), 'You', bn(r.cScore), r.cName, t);
+    });
+  });
+}
+// the run you started from the Challenge menu has ended: now make the challenge from its score
+function chMakeAfter(job, run) {
+  setTimeout(() => {
+    if (run.score <= 0) { chShowRes('NO SCORE', '0', 'You', '-', '', 'Run a little further, then try again. Nothing was charged.'); return; }
+    lastRun = run; chMode = job.mode; chPre = false; chFrom = ''; chMade = null; chPendMake = { stake: job.stake };
+    $('ovOver').hidden = true; $('ovDone').hidden = true; $('ovChMenu').hidden = false;
+    $('chMenuT').textContent = 'Your challenge'; $('chLvSel').hidden = true; $('chRetry').hidden = true;
+    $('chRunInfo').textContent = 'Level ' + run.lv + ' \u00b7 your score ' + bn(run.score);
+    $('chSetup').hidden = true; $('chShareBox').hidden = true;
+    chGo(job.stake);
+  }, 2600);
+}
+$('chRetry').addEventListener('click', () => { if (chPendMake && !chBusy) { $('chRetry').hidden = true; chGo(chPendMake.stake); } });
+function chSubmitPend() {
+  const p = store.get('chPend', null); if (!p) return Promise.resolve(null);
+  return lbPost(Object.assign({ action: 'ch_submit', code: p.code, name: pname }, chFields(p.run))).then(r => {
+    if (r && (r.ok || ['closed', 'not_yours', 'not_found', 'bad_run'].indexOf(r.reason) >= 0)) store.set('chPend', null);
+    return r;
+  }).catch(() => null);
+}
+// collect coins from finished challenges (creator side), and show the result once
+function chSync(quiet) {
+  return chSubmitPend().then(() => lbPost({ action: 'ch_mine' })).then(r => {
+    if (!r || !r.ok || !r.items.length) return;
+    if (!quiet && state !== 'ready') return;
+    const list = quiet ? r.items.filter(it => it.role === 'a') : r.items;   // a quiet sync only collects the acceptor's own result
+    const jobs = list.map(it => lbPost({ action: 'ch_claim', code: it.code }).then(c => {
+      if (!c || !c.ok || c.again) return;
+      chCredit(c.pay | 0);
+      if (!quiet && it.role === 'c') chQueue.push(it);
+      else if (!quiet && c.pay) { try { showToast('<small>Challenge</small><b>+' + bn(c.pay) + ' coins</b>'); } catch (e) {} }
+    }).catch(() => {}));
+    return Promise.all(jobs).then(() => { if (!quiet) chNext(); });
+  }).catch(() => {});
+}
+function chNext() {
+  if (chResOpen || !chQueue.length || state !== 'ready') return;
+  const it = chQueue.shift(), S = it.stake | 0, pay = it.pay | 0;
+  let title, txt;
+  if (it.status === 'expired') { title = 'NO TAKERS'; txt = 'Nobody accepted your challenge in 48 hours.' + (S ? ' Your ' + bn(S) + ' coins are back.' : ''); }
+  else if (it.status === 'forfeit') { title = 'YOU WIN!'; txt = it.aName + ' did not finish in time.' + (S ? ' You won ' + bn(pay) + ' coins!' : ''); }
+  else if (it.result === 'c') { title = 'YOU WIN!'; txt = 'You beat ' + it.aName + '!' + (S ? ' You won ' + bn(pay) + ' coins!' : ''); }
+  else if (it.result === 'a') { title = 'YOU LOST'; txt = it.aName + ' beat your score.' + (S ? ' You lost ' + bn(S) + ' coins.' : ''); }
+  else { title = 'TIE!'; txt = 'Same score as ' + it.aName + '.' + (S ? ' Your ' + bn(S) + ' coins are back.' : ''); }
+  chShowRes(title, bn(it.cScore), 'You', it.aScore == null ? '-' : bn(it.aScore), it.aName || 'Friend', txt);
+}
+$('chResOk').addEventListener('click', () => {
+  chResOpen = false; $('ovChRes').hidden = true;
+  if (state === 'over' || state === 'done') toMenu();
+  if (chQueue.length) setTimeout(chNext, 250);
+});
+// ----- create a challenge after a run -----
+function chOpen(from) {
+  if (!lastRun || !lastRun.ok) return;
+  if (!lbNameOk()) { try { showToast('<small>Set your name first</small><b>Profile &rsaquo; Name</b>'); } catch (e) {} return; }
+  if (!navigator.onLine) { try { showToast('<small>You are offline</small><b>Try again online</b>'); } catch (e) {} return; }
+  chFrom = from; $(from).hidden = true; $('ovChMenu').hidden = false;
+  chMade = null; chMode = 'free'; chPre = false; chPendMake = null; $('chLvSel').hidden = true; $('chRetry').hidden = true;
+  $('chSetup').hidden = false; $('chShareBox').hidden = true; $('chMenuT').textContent = 'Challenge a friend';
+  $('chRunInfo').textContent = 'Level ' + lastRun.lv + ' \u00b7 your score ' + bn(lastRun.score);
+  $('chMsg').textContent = ''; chPaint();
+}
+function chPaint() {
+  $('chOptFree').classList.toggle('on', chMode === 'free'); $('chOptCoin').classList.toggle('on', chMode === 'coin');
+  $('chStakes').hidden = chMode !== 'coin'; $('chBal').textContent = bn(wallet);
+  $('chCreate').textContent = chPre ? (chMode === 'coin' ? 'Play (' + CH_STAKE + ' coins)' : 'Watch ad & play') : (chMode === 'coin' ? 'Create (' + CH_STAKE + ' coins)' : 'Watch ad & create');
+}
+$('btnChOver').addEventListener('click', () => chOpen('ovOver'));
+$('btnChDone').addEventListener('click', () => chOpen('ovDone'));
+$('chOptFree').addEventListener('click', () => { chMode = 'free'; chPaint(); });
+$('chOptCoin').addEventListener('click', () => { chMode = 'coin'; chPaint(); });
+$('chCancel').addEventListener('click', () => {
+  $('ovChMenu').hidden = true;
+  if (chPre) { chPre = false; $('ovStart').hidden = false; return; }
+  if ((state === 'over' || state === 'done') && chFrom) { $(chFrom).hidden = false; return; }
+  chPendMake = null;
+  if (state === 'over' || state === 'done') toMenu();
+});
+$('chCreate').addEventListener('click', () => {
+  if (chBusy || (!chPre && (!lastRun || !lastRun.ok))) return;
+  const S = chMode === 'coin' ? chStake : 0, m = $('chMsg'); m.style.color = '#ffb3a0';
+  if (S && wallet < S) { m.textContent = 'You need ' + bn(S - wallet) + ' more coins for this stake.'; return; }
+  if (chPre) {   // menu route: pay first (ad or coins), play the level, the challenge is created when the run ends
+    const go = () => { chPre = false; $('ovChMenu').hidden = true; chRun = { make: true, mode: chMode, stake: S, lv: chPickLv }; startGame(chPickLv); $('progLvl').textContent = '\u2694 Challenge \u00b7 Level ' + chPickLv; };
+    if (!S) { chBusy = true; chAd(ok => { chBusy = false; if (!ok) { m.textContent = 'Watch the ad to start a free challenge.'; return; } go(); }); return; }
+    go(); return;
+  }
+  if (!S) { chBusy = true; chAd(ok => { chBusy = false; if (!ok) { m.textContent = 'Watch the ad to create a free challenge.'; return; } chGo(S); }); return; }
+  chGo(S);
+});
+function chGo(S) {
+  const m = $('chMsg'); chBusy = true; m.style.color = '#ffe9a8'; m.textContent = 'Creating...';
+  const run = lastRun;
+  lbPost(Object.assign({ action: 'ch_create', name: pname, seed: run.seed, mode: chMode, stake: S }, chFields(run))).then(r => {
+    chBusy = false;
+    if (!r || !r.ok) { if (chPendMake) $('chRetry').hidden = false; m.style.color = '#ffb3a0'; m.textContent = r && r.reason === 'too_many' ? 'You already have 10 open challenges. Wait for friends to play.' : 'Could not create the challenge. Check your internet and try again.'; return; }
+    chCredit(-S); if (S) { walletFlush(); }
+    chPendMake = null; $('chRetry').hidden = true;
+    chMade = { code: r.code, stake: S, lv: run.lv, score: run.score };
+    $('chSetup').hidden = true; $('chShareBox').hidden = false; $('chMenuT').textContent = 'Challenge ready!';
+    $('chCode').textContent = r.code; m.textContent = '';
+    $('chShareTxt').textContent = S ? 'Send the link to a friend. ' + bn(S) + ' coins are held until the challenge ends.' : 'Send the link to a friend. They run Level ' + run.lv + ' and try to beat ' + bn(run.score) + '.';
+  }).catch(() => { chBusy = false; if (chPendMake) $('chRetry').hidden = false; m.style.color = '#ffb3a0'; m.textContent = 'Could not create the challenge. Check your internet and try again.'; });
+}
+function chLvPaint() {
+  const c = levelCfg(chPickLv);
+  $('chLvInfo').innerHTML = '<b>Level ' + chPickLv + '</b>' + THEMES[c.theme].name + ' \u00b7 ' + bn(c.goal) + ' m';
+}
+function chLvStep(d) {
+  let n = chPickLv + d;
+  while (n >= 1 && n <= progress.unlocked && n % 5 === 0) n += d;   // boss levels can not be challenged
+  if (n >= 1 && n <= progress.unlocked) { chPickLv = n; chLvPaint(); }
+}
+$('chLvPrev').addEventListener('click', () => chLvStep(-1));
+$('chLvNext').addEventListener('click', () => chLvStep(1));
+function chOpenMenu() {
+  if (state !== 'ready') return;
+  if (!lbNameOk()) { try { showToast('<small>Set your name first</small><b>Profile &rsaquo; Name</b>'); } catch (e) {} return; }
+  if (!navigator.onLine) { try { showToast('<small>You are offline</small><b>Try again online</b>'); } catch (e) {} return; }
+  chPre = true; chFrom = ''; chMade = null; chMode = 'free'; chPendMake = null;
+  chPickLv = Math.min(selLevel, progress.unlocked); if (chPickLv % 5 === 0) chPickLv = Math.max(1, chPickLv - 1);
+  $('ovStart').hidden = true; $('ovChMenu').hidden = false;
+  $('chMenuT').textContent = 'Challenge a friend'; $('chLvSel').hidden = false; $('chRetry').hidden = true;
+  $('chSetup').hidden = false; $('chShareBox').hidden = true; $('chMsg').textContent = '';
+  $('chRunInfo').textContent = 'Pick a level and play it. Your score becomes the target your friend must beat.';
+  chLvPaint(); chPaint();
+}
+$('btnChMenu').addEventListener('click', chOpenMenu);
+// a short rewarded ad pays for a FREE challenge. No ad system in this version (browser): free entry. Ad system but nothing ready yet: ask to try again.
+function chAd(cb) {
+  const say = (a, b) => { try { showToast('<small>' + a + '</small><b>' + b + '</b>'); } catch (e) {} };
+  if (!adPlugin) { cb(true); return; }
+  if (!rwReady || rwShowing || adBusy) { say('Ad is loading', 'Try again in a moment'); cb(false); return; }
+  chAdCb = cb; rwMode = 'chad'; rwGot = false; rwShowing = true; adBusy = true; rwReady = false;
+  for (const t of TRACKS) { try { if (t.el) t.el.pause(); } catch (e) {} }
+  adPlugin.showRewardVideoAd().catch(rwEnd);
+  setTimeout(rwEnd, 120000);
+}
+function chShareNow() {
+  if (!chMade) return;
+  const url = CH_LINK + chMade.code, txt = '\u2694\uFE0F I ran ' + bn(chMade.score) + ' on Level ' + chMade.lv + ' in Jungle Run' + (chMade.stake ? ' (' + bn(chMade.stake) + ' coins each)' : '') + '. Can you beat me?';
+  try { const tg = window.Telegram && window.Telegram.WebApp; if (tg && tg.openTelegramLink && tg.initData) { tg.openTelegramLink('https://t.me/share/url?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(txt)); return; } } catch (e) {}
+  if (navigator.share) { navigator.share({ text: txt, url: url }).catch(() => {}); return; }
+  chCopyNow();
+}
+function chCopyNow() {
+  if (!chMade) return;
+  const url = CH_LINK + chMade.code, ok = () => { try { showToast('<small>Link copied</small><b>Send it to a friend</b>'); } catch (e) {} };
+  const fb = () => { const t = document.createElement('textarea'); t.value = url; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); ok(); } catch (e) {} t.remove(); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(ok, fb); else fb();
+}
+$('chShare').addEventListener('click', chShareNow);
+$('chCopy').addEventListener('click', chCopyNow);
+// ----- a friend opens the link -----
+function chParam() {
+  try {
+    const tg = window.Telegram && window.Telegram.WebApp;
+    let p = tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param;
+    if (!p) { const m = /[?&#](?:tgWebAppStartParam|startapp)=([^&#]+)/.exec(location.search + location.hash); p = m && m[1]; }
+    if (p && /^ch_[A-HJ-NP-Z2-9]{6}$/.test(p)) return p.slice(3);
+  } catch (e) {}
+  return '';
+}
+function chIncoming(code) {
+  if (!code || chIncSeen === code) return;
+  if (state !== 'ready' || !$('ovStart') || $('ovStart').hidden) { setTimeout(() => chIncoming(code), 1200); return; }
+  chIncSeen = code;
+  lbPost({ action: 'ch_get', code: code }).then(r => {
+    const msg = $('chInMsg'); msg.style.color = '#ffb3a0'; msg.textContent = '';
+    if (!r || !r.ok) { try { showToast('<small>Challenge</small><b>Not found</b>'); } catch (e) {} return; }
+    chIn = { code: code, lv: r.level, stake: r.stake | 0, mode: r.mode, cName: r.cName, cScore: r.cScore };
+    $('chInWho').textContent = r.cName + ' challenged you!';
+    $('chInScore').textContent = bn(r.cScore); $('chInLv').textContent = r.level;
+    $('chInStake').textContent = r.stake ? bn(r.stake) + ' coins' : 'Free (ad)';
+    $('chInRules').textContent = r.stake ? 'Same level, same obstacles. One try. You each put ' + bn(r.stake) + ' coins in. The winner takes both. Game coins only.' : 'Same level, same obstacles. One try. You watch one short ad to play. The higher score wins.';
+    let can = r.status === 'open' && !r.own;
+    if (r.own) msg.textContent = 'This is your own challenge. Send the link to a friend.';
+    else if (r.mine) msg.textContent = 'You already started this challenge.';
+    else if (r.status !== 'open') msg.textContent = 'This challenge is already taken or has ended.';
+    $('chAccept').textContent = r.stake ? 'Pay ' + bn(r.stake) + ' & run' : 'Watch ad & run';
+    $('chAccept').hidden = !can; $('chDecline').textContent = can ? 'Not now' : 'OK';
+    $('ovStart').hidden = true; $('ovChIn').hidden = false;
+  }).catch(() => {});
+}
+$('chDecline').addEventListener('click', () => { $('ovChIn').hidden = true; $('ovStart').hidden = false; });
+$('chAccept').addEventListener('click', () => {
+  if (chBusy || !chIn) return;
+  const msg = $('chInMsg'); msg.style.color = '#ffb3a0';
+  if (!lbNameOk()) { $('ovChIn').hidden = true; try { openBackup(); $('pfEdit').click(); showToast('<small>Set your name</small><b>Then open the link again</b>'); } catch (e) {} chIncSeen = ''; return; }
+  if (chIn.stake > wallet) { msg.textContent = 'You need ' + bn(chIn.stake - wallet) + ' more coins for this challenge.'; return; }
+  if (!chIn.stake) { chBusy = true; chAd(ok => { chBusy = false; if (!ok) { msg.textContent = 'Watch the ad to play this free challenge.'; return; } chJoin(); }); return; }
+  chJoin();
+});
+function chJoin() {
+  const msg = $('chInMsg'); msg.style.color = '#ffb3a0';
+  chBusy = true; msg.style.color = '#ffe9a8'; msg.textContent = 'Starting...';
+  lbPost({ action: 'ch_join', code: chIn.code, name: pname }).then(r => {
+    chBusy = false;
+    if (!r || !r.ok) { msg.style.color = '#ffb3a0'; msg.textContent = r && r.reason === 'taken' ? 'Someone already took this challenge.' : r && r.reason === 'own' ? 'This is your own challenge.' : 'Could not start. Check your internet and try again.'; return; }
+    chCredit(-(r.stake | 0)); walletFlush();
+    chRun = { code: chIn.code, seed: r.seed, lv: r.level, stake: r.stake | 0, cName: r.cName, cScore: r.cScore };
+    $('ovChIn').hidden = true;
+    startGame(r.level);
+    $('progLvl').textContent = '\u2694 Beat ' + bn(r.cScore) + ' \u00b7 Level ' + r.level;
+  }).catch(() => { chBusy = false; msg.style.color = '#ffb3a0'; msg.textContent = 'Could not start. Check your internet and try again.'; });
+}
+function chStart() {
+  const code = chParam();
+  chSync().then(() => { if (code) chIncoming(code); });
+}
+setTimeout(chStart, 2800);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(() => { try { chSync(); } catch (e) {} }, 800); });
+
 /* safety against accidental ad taps: an interstitial is shown only after the finger has been off the screen for a moment */
 let lastTouch = 0;
 ['touchstart', 'touchend', 'pointerdown', 'mousedown', 'click'].forEach(ev => window.addEventListener(ev, () => { lastTouch = Date.now(); }, true));
